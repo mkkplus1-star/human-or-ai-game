@@ -29,7 +29,7 @@
     {
       "name": "오답 판정 → 페널티(멘탈 또는 예산 감소)",
       "ok": true,
-      "detail": "{'전': {'trust': 15, 'index': 1, 'mental': 100, 'money': 145}, '후': {'mental': 85, 'money': 115}}"
+      "detail": "{'전': {'trust': 15, 'index': 1, 'mental': 100, 'money': 145}, '후': {'mental': 100, 'money': 115}}"
     },
     {
       "name": "보상형(멘탈) 즉시 지급 +15%",
@@ -89,12 +89,12 @@
     {
       "name": "이어하기 정상 복원",
       "ok": true,
-      "detail": "{'mental': 80, 'idx': 2, 'id': 'FILE #CASE-1006'}"
+      "detail": "{'mental': 80, 'idx': 2, 'id': 'FILE #CASE-102'}"
     },
     {
       "name": "localStorage 차단 환경에서도 실행",
       "ok": true,
-      "detail": "FILE #CASE-1009"
+      "detail": "FILE #CASE-1007"
     },
     {
       "name": "localStorage 차단 시 콘솔/예외 없음",
