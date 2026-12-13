@@ -414,7 +414,7 @@ def main() -> int:
     html = must_replace(
         html,
         "const existingSave = parseSavedState();",
-        "if (window.AdBridge) AdBridge.init();\nconst existingSave = parseSavedState();",
+        "AdBridge.init();\nconst existingSave = parseSavedState();",
         "boot-init",
     )
 

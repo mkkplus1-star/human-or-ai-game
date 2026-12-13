@@ -4138,7 +4138,7 @@ async function claimReward(type) {
 
 const soundBtnInit = document.getElementById('btn-sound');
 if (soundBtnInit) soundBtnInit.innerText = soundEnabled ? "🔊 사운드 ON" : "🔇 사운드 OFF";
-if (window.AdBridge) AdBridge.init();
+AdBridge.init();
 const existingSave = parseSavedState();
 if (existingSave) {
   state = existingSave;
