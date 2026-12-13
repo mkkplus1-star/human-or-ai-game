@@ -36,6 +36,10 @@ def run(page, w, h):
     page.wait_for_timeout(300)
     page.click("text=임무 수락 및 첫 번째 심사 시작")
     page.wait_for_timeout(1300)
+    if w <= 800:
+        # 모바일: 판정 버튼이 보이도록 카드 위치로 스크롤 (스티키 하단 메뉴가 본문을 가리지 않게)
+        page.eval_on_selector(".actions", "el => el.scrollIntoView({block: 'center'})")
+        page.wait_for_timeout(500)
     path = OUT / f"screenshot-{'01-main-1920x1080' if w > 800 else '04-mobile-390x844'}.png"
     page.screenshot(path=str(path))
     print(path.name, path.stat().st_size)
@@ -49,6 +53,14 @@ def run(page, w, h):
     page.wait_for_timeout(1500)
     if w > 800:
         path = OUT / "screenshot-02-scan-1920x1080.png"
+        page.screenshot(path=str(path))
+        print(path.name, path.stat().st_size)
+
+    # 모바일: 화면 맨 위(HUD) 상태도 한 장
+    if w <= 800:
+        page.evaluate("window.scrollTo(0, 0)")
+        page.wait_for_timeout(400)
+        path = OUT / "screenshot-06-mobile-hud-390x844.png"
         page.screenshot(path=str(path))
         print(path.name, path.stat().st_size)
 

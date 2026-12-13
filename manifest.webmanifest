@@ -8,11 +8,17 @@
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "display_override": ["standalone", "minimal-ui"],
+  "display_override": [
+    "standalone",
+    "minimal-ui"
+  ],
   "orientation": "any",
   "background_color": "#0d1117",
   "theme_color": "#0d1117",
-  "categories": ["games", "entertainment"],
+  "categories": [
+    "games",
+    "entertainment"
+  ],
   "icons": [
     {
       "src": "./icons/icon-192.png",
@@ -45,26 +51,35 @@
       "sizes": "1920x1080",
       "type": "image/png",
       "form_factor": "wide",
-      "label": "심사 카드 — 진술 로그와 생체 신호를 대조해 통과/폐기 판정"
+      "label": "심사 카드 — 진술 로그와 생체 신호를 대조해 인간(통과)/AI(폐기) 판정"
     },
     {
       "src": "./screenshots/screenshot-02-scan-1920x1080.png",
       "sizes": "1920x1080",
       "type": "image/png",
-      "label": "딥 스캔 — 정밀 메모리 데이터와 센서 보조 지표"
+      "form_factor": "wide",
+      "label": "딥 스캔과 센서 보조 지표 — 정밀 메모리 데이터 열람"
     },
     {
       "src": "./screenshots/screenshot-03-ending-1920x1080.png",
       "sizes": "1920x1080",
       "type": "image/png",
-      "label": "엔딩 — 판정 결과와 10종 엔딩 수집"
+      "form_factor": "wide",
+      "label": "엔딩 — 판정 누적과 10종 엔딩 수집"
     },
     {
       "src": "./screenshots/screenshot-04-mobile-390x844.png",
       "sizes": "390x844",
       "type": "image/png",
       "form_factor": "narrow",
-      "label": "모바일 화면 — 한 손으로 판정하는 세로 레이아웃"
+      "label": "모바일 판정 화면 — 한 손으로 통과/폐기 결정"
+    },
+    {
+      "src": "./screenshots/screenshot-06-mobile-hud-390x844.png",
+      "sizes": "390x844",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "모바일 상단 — 직급·승진 포인트·예산·멘탈·심사 진행"
     },
     {
       "src": "./screenshots/screenshot-05-mobile-shop-390x844.png",
