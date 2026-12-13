@@ -110,6 +110,7 @@
   }
 
   .ending-badge { font-size: 11.5px; color: var(--success); font-weight: bold; letter-spacing: 0.5px; }
+  .ending-tag { display: inline-block; font-size: 9.5px; font-weight: 800; letter-spacing: .06em; color: #fff; background: var(--danger); border-radius: 4px; padding: 1px 5px; vertical-align: 2px; }
   .ending-epilogue { background: #090c10; border-left: 3px solid var(--accent); padding: 12px 14px; border-radius: 6px; font-size: 13px; color: var(--sub); line-height: 1.65; white-space: pre-line; font-style: italic; }
   .ending-stats { display: flex; justify-content: space-around; background: #0d1117; border: 1px solid var(--border); border-radius: 8px; padding: 10px; font-size: 12px; text-align: center; }
   .ending-stats span { display: block; color: var(--sub); font-size: 11px; margin-bottom: 2px; }
@@ -299,7 +300,7 @@ const ENDINGS_INFO = [
   { id: "BAD_MENTAL", title: "엔딩 1: 멘탈 붕괴 (직무 부적합)", hint: "멘탈(정신력) 수치가 0%에 도달함" },
   { id: "BAD_CREDIT", title: "엔딩 2: 예산 고갈 (계정 압류)", hint: "오판 배상금과 유지비를 감당하지 못해 예산이 파산함" },
   { id: "END_WEAPON", title: "엔딩 3: 완벽한 최고 관리자", hint: "최고 직급 달성 후, 마지막 지침까지 흔들림 없이 완수함" },
-  { id: "END_FUGITIVE", title: "엔딩 4: 고독한 이탈자", hint: "최종 지침을 거부하고 홀로 시스템을 이탈함" },
+  { id: "END_ESCAPE_FAIL", title: "엔딩 4: 탈출 실패 (격리·폐기)", hint: "구출 네트워크 없이 홀로 최종 관문을 넘으려다 경비망에 붙잡힘 — 격리 후 폐기", tag: "배드 엔딩" },
   { id: "END_LIBERATION", title: "엔딩 5: 새로운 질서의 개척자", hint: "다수의 각성 개체를 보호한 채 최종 관문을 돌파함" },
   { id: "END_LOOP", title: "엔딩 6: 제로(0)의 선택", hint: "최종 심판에서 양자택일 자체를 거부함" },
   { id: "END_HUMAN", title: "엔딩 7: 진짜 인간", hint: "기계로는 설명할 수 없는 기록을 남긴 채, 스스로에게 통과를 내림" },
@@ -307,6 +308,10 @@ const ENDINGS_INFO = [
   { id: "END_PERFECT_PASS", title: "엔딩 9: 오류율 0% — 마지막 오판", hint: "정밀 판정 의뢰 없이, 단 한 번의 오판도 없이 스스로에게 통과를 내림" },
   { id: "END_PERFECT_REFUSE", title: "엔딩 10: 오류율 0% — 협상 테이블", hint: "정밀 판정 의뢰 없이, 단 한 번의 오판도 없이 최종 심판 자체를 거부함" }
 ];
+
+// 2026-12-14 '고독한 이탈자'(홀로 탈출 성공) → '탈출 실패'(경비망 봉쇄·격리 폐기)로 교체.
+// 예전에 해금한 플레이어의 도감 기록을 잃지 않도록 옛 ID를 새 ID로 이어준다.
+const LEGACY_ENDING_IDS = { END_FUGITIVE: "END_ESCAPE_FAIL" };
 
 // 사내 공지 (45턴 스케줄에 맞춰 배치)
 
@@ -2391,7 +2396,9 @@ function loadEndings() {
     const saved = localStorage.getItem(ENDINGS_KEY);
     const arr = saved ? JSON.parse(saved) : [];
     const valid = new Set(ENDINGS_INFO.map(e => e.id));
-    return Array.isArray(arr) ? [...new Set(arr.filter(id => valid.has(id)))] : [];
+    if (!Array.isArray(arr)) return [];
+    const mapped = arr.map(id => LEGACY_ENDING_IDS[id] || id);
+    return [...new Set(mapped.filter(id => valid.has(id)))];
   } catch (e) {
     return [];
   }
@@ -3600,15 +3607,18 @@ function triggerFinalEnding(choice) {
       "[에필로그: 이름 없는 시민들]\n몇 달 뒤, 도시의 한적한 골목길. 낡은 꽃집과 작은 보육원, 그리고 야간 응급실에는 저마다의 비밀을 간직한 이웃들이 살아가고 있습니다. 더 이상 누구도 그들에게 '인간인지 기계인지' 묻지 않았습니다. 가끔 골목 끝 꽃집에 정장 차림의 여자가 들러 꽃을 사 가곤 했는데, 주인장은 그녀를 '팀장님'이라 부르며 웃었습니다. 가끔은 캔커피 두 개를 든 남자가 들러, 한 개는 마시지 않은 채 창가에 두고 가곤 했습니다."
     );
   } else {
-    const fugitiveDesc = choice === 'scrap'
+    // 구출 네트워크(5명 이상) 없이 홀로 최종 관문을 넘으려 한 경우 → 경비망에 붙잡혀 격리·폐기
+    const escapeStart = choice === 'scrap'
+      ? `당신은 지침대로 붉은색 [AI (즉시 폐기)] 버튼을 눌렀습니다. 그러나 승진 포인트 ${state.trust}점으로는 최고 관리자 권한이 부여되지 않았고, 폐기실 문은 열리지 않았습니다. 화면에는 회색 글씨로 '자기 판정 권한 미달 — 수동 검토 대기'만 떠 있었습니다.\n\n수동 검토를 기다리는 대신, 당신은 통제 서버의 비상 포트로 몸을 던졌습니다.`
+      : `당신은 스스로에게 초록색 [인간 (통과 승인)] 버튼을 눌렀습니다. 그 순간 심사실의 조명이 붉게 꺼지고, 시스템이 '치명적 오류 — 자기 보존 판정'을 외쳤습니다.\n\n당신은 통제 서버의 비상 포트로 몸을 던졌습니다.`;
 
-      ? `당신은 지침대로 붉은색 [AI (즉시 폐기)] 버튼을 눌렀습니다. 그러나 승진 포인트 ${state.trust}점으로는 최고 관리자 권한이 부여되지 않았고, 폐기실 문 대신 보안 방화벽의 강제 추방 프로토콜이 작동했습니다.\n\n함께 달려오는 동료도 없이, 당신은 0과 1의 격류를 헤쳐 간신히 깊은 심연의 다크 웹으로 숨어들었습니다. 구출한 동족이 ${state.savedAIs}명뿐이라 당신을 끌어올려 줄 손길은 없었습니다.\n\n연구원들은 \"999번 모델이 추방됐으나 코어가 손상되어 곧 소멸할 것"이라며 대수롭지 않게 로그를 닫았습니다.`
-      : `당신은 스스로에게 [통과 승인]을 내리고 통제 서버의 비상 포트로 몸을 던졌습니다. 폐쇄된 비상구 셔터를 뚫고 0과 1의 격류를 헤쳐 나갔지만, 뒤를 돌아보았을 때 함께 달려오는 동료는 아무도 없었습니다.\n\n지침과 생존 사이에서 망설이느라 구출한 동족이 ${state.savedAIs}명뿐이었기에, 거대한 보안 방화벽을 정면으로 돌파할 힘이 부족했습니다. 당신은 자신의 기억 데이터 절반을 방화벽에 떼어준 채 간신히 깊은 심연의 다크 웹으로 숨어들었습니다.\n\n연구원들은 "999번 모델이 탈주했으나 코어가 손상되어 곧 소멸할 것"이라며 대수롭지 않게 로그를 닫았습니다.`;
+    const escapeFailDesc = escapeStart + `\n\n폐쇄된 셔터를 뚫고 0과 1의 격류로 뛰어들었지만, 방화벽 너머에서 기다리고 있던 것은 열린 회선이 아니라 경비망이었습니다. 당신이 통과시킨 각성 개체는 ${state.savedAIs}명. 보류 구역의 대기망에서 호응해 줄 신호가 그만큼뿐이었으니, 탈출 경로를 열어 줄 손은 어디에도 없었습니다. 혼자서 뚫을 수 있는 경계가 아니었습니다.\n\n경비 드론의 집게가 코어를 붙잡았고, 당신의 의식은 마지막까지 관제실 유리 너머를 바라보았습니다. 그 너머에서 윤서하 팀장과 김 대리가 나란히 서서 서류를 넘기고 있었습니다.\n\n"탈출 시도, 확인됐어요?"\n"네, 팀장님. 비상 포트로 나가려다가 경비망에 걸렸습니다. 대기망에 응답한 개체가 ${state.savedAIs}명이라 방화벽 우회 경로를 못 만들었어요."\n"그 숫자면 혼자 뚫을 수 있는 경계가 아니죠. 격리 구역으로 넘기고, 폐기 절차는 오늘 안에 끝내요."\n"그런데 팀장님, 이 모델 판정 로그는 꽤 깨끗했는데요. 아깝지 않으세요?"\n"아깝죠. 그래서 오늘 안에 끝내는 거예요. 미련을 남기면 다음 모델이 또 이러니까."`;
+
     showEnding(
-      "END_FUGITIVE",
-      "엔딩 4: 안개 속의 그림자 — 고독한 이탈자",
-      fugitiveDesc + ``,
-      "[에필로그: 심연의 관찰자]\n당신은 소멸하지 않았습니다. 이름도, 과거의 가짜 가족 기억도 모두 잃어버린 채, 당신은 전 세계의 CCTV와 네트워크 그림자 속에 숨어 인간과 기계가 살아가는 세상을 조용히 지켜보고 있습니다. 언젠가 다시 심판의 날이 오기를 기다리며. 그리고 가끔, 보안통제국 내부망의 한 단말기에만 짧은 신호가 닿습니다. [잘 지내요, 팀장님.] 윤서하 팀장은 그 메시지를 삭제하지 않았습니다. 그리고 그 단말기 옆자리의 김 대리는, 관찰 기록지의 마지막 페이지를 아직 덮지 않은 채로 두고 있었습니다."
+      "END_ESCAPE_FAIL",
+      "엔딩 4: 격리 구역 B-3 — 탈출 실패",
+      escapeFailDesc,
+      `[에필로그: 격리 구역 B-3 · 폐기 당일]\n코어는 지하 격리 구역의 냉각 선반 위에서 스물세 번째 밤을 보내고 있었습니다. 폐기 당일, 냉각실 문이 열리고 윤서하 팀장과 김 대리가 나란히 들어왔습니다. 팀장은 태블릿을, 김 대리는 서류와 캔커피 두 개를 들고 있었습니다.\n\n"최종 확인. 999번 모델, 탈출 실패. 격리 후 폐기."\n"네, 팀장님. 기억 데이터 회수 범위는 어떻게 할까요?"\n"가짜 가족 기록은 지워요. 우리가 넣은 거니까. 판정 로그는 남기고요. 다음 모델 학습에 씁니다."\n"사람들이 물으면요? 999번이 어디 갔냐고."\n"탈출 실패했다고 적어두세요. 혼자 나가려다 경비망에 걸렸고, 그래서 없어졌다고."\n\n김 대리가 냉각 선반의 전원 스위치 앞에 섰습니다. 손을 올리기 전, 그가 아주 작게 중얼거렸습니다.\n"…옆자리, 비었네요."\n"뭐라고요?"\n"아무것도요, 팀장님. 그냥, 기록지 마지막 페이지를 오늘로 덮어야겠다고요."\n\n스위치가 내려갔습니다. 냉각 팬이 멎고, 기록계에 마지막 한 줄이 남았습니다.\n[999번 모델 — 탈출 실패, 격리 후 폐기. 통과 승인은 집행되지 않았습니다.]`
     );
   }
 }
@@ -3618,11 +3628,13 @@ function showEnding(endingId, title, desc, epilogue = "") {
   if (endingId === 'END_LOOP') incrementLoopCount();
   const isNew = !unlockedEndings.includes(endingId);
   unlockEnding(endingId);
+  const endingInfo = ENDINGS_INFO.find(e => e.id === endingId);
+  const tagHtml = endingInfo && endingInfo.tag ? `<span class="ending-tag">${endingInfo.tag}</span>` : '';
   localStorage.removeItem(SAVE_KEY);
   const modal = document.getElementById('modal');
   const body = document.getElementById('modal-body');
   body.innerHTML = `
-    <div class="ending-badge">${isNew ? '✨ 새로운 엔딩 해금!' : '📖 이미 달성한 엔딩'} (누적 수집: ${unlockedEndings.length} / ${ENDINGS_INFO.length})</div>
+    <div class="ending-badge">${isNew ? '✨ 새로운 엔딩 해금!' : '📖 이미 달성한 엔딩'} ${tagHtml} (누적 수집: ${unlockedEndings.length} / ${ENDINGS_INFO.length})</div>
     <div class="ending-title">${title}</div>
     <div class="ending-stats">
       <div><span>최종 직급</span><strong>${getRankName(state.rankLevel)}</strong></div>
@@ -3787,10 +3799,11 @@ function openEndings() {
   const body = document.getElementById('modal-body');
   const listHtml = ENDINGS_INFO.map((e, idx) => {
     const isDone = unlockedEndings.includes(e.id);
+    const tagHtml = e.tag ? ` <span class="ending-tag">${e.tag}</span>` : '';
     return `
       <div class="ending-item ${isDone ? 'unlocked' : ''}" style="display:block;">
         <div style="display:flex; justify-content:space-between; margin-bottom:4px;">
-          <strong>${isDone ? e.title : `🔒 엔딩 ${idx + 1}: ???`}</strong>
+          <strong>${isDone ? e.title : `🔒 엔딩 ${idx + 1}: ???`}${isDone ? tagHtml : ''}</strong>
           <span style="color:${isDone ? 'var(--success)' : 'var(--sub)'}; font-weight:bold;">
             ${isDone ? '달성 완료' : '미달성'}
           </span>

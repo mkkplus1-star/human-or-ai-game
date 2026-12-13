@@ -1,0 +1,125 @@
+{
+  "url": "http://127.0.0.1:39761",
+  "results": [
+    {
+      "name": "[웹] 구출 5명 미만 + 통과 → 탈출 실패",
+      "ok": true,
+      "detail": "{'id': 'END_ESCAPE_FAIL', 'title': '엔딩 4: 격리 구역 B-3 — 탈출 실패', 'listed': '엔딩 4: 탈출 실패 (격리·폐기)', 'missing': []}"
+    },
+    {
+      "name": "[웹] 구출 5명 이상 + 통과 → 해방",
+      "ok": true,
+      "detail": "{'id': 'END_LIBERATION', 'title': '엔딩 5: 새벽을 여는 자들 — 경계 너머의 해방', 'listed': '엔딩 5: 새로운 질서의 개척자', 'missing': []}"
+    },
+    {
+      "name": "[웹] 구출 5명 미만 + 통과(구출 0명) → 탈출 실패",
+      "ok": true,
+      "detail": "{'id': 'END_ESCAPE_FAIL', 'title': '엔딩 4: 격리 구역 B-3 — 탈출 실패', 'listed': '엔딩 4: 탈출 실패 (격리·폐기)', 'missing': []}"
+    },
+    {
+      "name": "[웹] 권한 없이 자기 폐기 → 탈출 실패",
+      "ok": true,
+      "detail": "{'id': 'END_ESCAPE_FAIL', 'title': '엔딩 4: 격리 구역 B-3 — 탈출 실패', 'listed': '엔딩 4: 탈출 실패 (격리·폐기)', 'missing': []}"
+    },
+    {
+      "name": "[웹] 권한 보유 + 자기 폐기 → 완벽한 최고 관리자",
+      "ok": true,
+      "detail": "{'id': 'END_WEAPON', 'title': '엔딩 3: 왕관의 무게 — 완벽한 최고 관리자', 'listed': '엔딩 3: 완벽한 최고 관리자', 'missing': []}"
+    },
+    {
+      "name": "[웹] 무오판 통과 → 오류율 0% 마지막 오판",
+      "ok": true,
+      "detail": "{'id': 'END_PERFECT_PASS', 'title': '엔딩 9: 오류율 0% — 마지막 오판', 'listed': '엔딩 9: 오류율 0% — 마지막 오판', 'missing': []}"
+    },
+    {
+      "name": "[웹] 무오판 거부 → 협상 테이블",
+      "ok": true,
+      "detail": "{'id': 'END_PERFECT_REFUSE', 'title': '엔딩 10: 오류율 0% — 협상 테이블', 'listed': '엔딩 10: 오류율 0% — 협상 테이블', 'missing': []}"
+    },
+    {
+      "name": "[웹] 최종 심판 거부 → 제로의 선택",
+      "ok": true,
+      "detail": "{'id': 'END_LOOP', 'title': '엔딩 6: 제로(0)의 선택 — 부서진 시계바늘', 'listed': '엔딩 6: 제로(0)의 선택', 'missing': []}"
+    },
+    {
+      "name": "[웹] 도감 — 엔딩 4 '탈출 실패' 표시",
+      "ok": true,
+      "detail": ": 탈출 실패 (격리·폐기) 배드 엔딩 달성 완료 달성 조건: 구출 네트워크 없이 홀로 최종 관문을 넘으려다"
+    },
+    {
+      "name": "[웹] 도감 — '배드 엔딩' 태그",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "[웹] '고독한 이탈자' 문구 0건",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "[원스토어] 구출 5명 미만 + 통과 → 탈출 실패",
+      "ok": true,
+      "detail": "{'id': 'END_ESCAPE_FAIL', 'title': '엔딩 4: 격리 구역 B-3 — 탈출 실패', 'listed': '엔딩 4: 탈출 실패 (격리·폐기)', 'missing': []}"
+    },
+    {
+      "name": "[원스토어] 구출 5명 이상 + 통과 → 해방",
+      "ok": true,
+      "detail": "{'id': 'END_LIBERATION', 'title': '엔딩 5: 새벽을 여는 자들 — 경계 너머의 해방', 'listed': '엔딩 5: 새로운 질서의 개척자', 'missing': []}"
+    },
+    {
+      "name": "[원스토어] 구출 5명 미만 + 통과(구출 0명) → 탈출 실패",
+      "ok": true,
+      "detail": "{'id': 'END_ESCAPE_FAIL', 'title': '엔딩 4: 격리 구역 B-3 — 탈출 실패', 'listed': '엔딩 4: 탈출 실패 (격리·폐기)', 'missing': []}"
+    },
+    {
+      "name": "[원스토어] 권한 없이 자기 폐기 → 탈출 실패",
+      "ok": true,
+      "detail": "{'id': 'END_ESCAPE_FAIL', 'title': '엔딩 4: 격리 구역 B-3 — 탈출 실패', 'listed': '엔딩 4: 탈출 실패 (격리·폐기)', 'missing': []}"
+    },
+    {
+      "name": "[원스토어] 권한 보유 + 자기 폐기 → 완벽한 최고 관리자",
+      "ok": true,
+      "detail": "{'id': 'END_WEAPON', 'title': '엔딩 3: 왕관의 무게 — 완벽한 최고 관리자', 'listed': '엔딩 3: 완벽한 최고 관리자', 'missing': []}"
+    },
+    {
+      "name": "[원스토어] 무오판 통과 → 오류율 0% 마지막 오판",
+      "ok": true,
+      "detail": "{'id': 'END_PERFECT_PASS', 'title': '엔딩 9: 오류율 0% — 마지막 오판', 'listed': '엔딩 9: 오류율 0% — 마지막 오판', 'missing': []}"
+    },
+    {
+      "name": "[원스토어] 무오판 거부 → 협상 테이블",
+      "ok": true,
+      "detail": "{'id': 'END_PERFECT_REFUSE', 'title': '엔딩 10: 오류율 0% — 협상 테이블', 'listed': '엔딩 10: 오류율 0% — 협상 테이블', 'missing': []}"
+    },
+    {
+      "name": "[원스토어] 최종 심판 거부 → 제로의 선택",
+      "ok": true,
+      "detail": "{'id': 'END_LOOP', 'title': '엔딩 6: 제로(0)의 선택 — 부서진 시계바늘', 'listed': '엔딩 6: 제로(0)의 선택', 'missing': []}"
+    },
+    {
+      "name": "[원스토어] 도감 — 엔딩 4 '탈출 실패' 표시",
+      "ok": true,
+      "detail": ": 탈출 실패 (격리·폐기) 배드 엔딩 달성 완료 달성 조건: 구출 네트워크 없이 홀로 최종 관문을 넘으려다"
+    },
+    {
+      "name": "[원스토어] 도감 — '배드 엔딩' 태그",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "[원스토어] '고독한 이탈자' 문구 0건",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "옛 END_FUGITIVE 기록 → 탈출 실패로 이어받음",
+      "ok": true,
+      "detail": "[\"END_ESCAPE_FAIL\",\"BAD_MENTAL\"]"
+    },
+    {
+      "name": "콘솔 에러·페이지 예외 0건",
+      "ok": true,
+      "detail": "[]"
+    }
+  ]
+}

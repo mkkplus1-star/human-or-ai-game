@@ -19,6 +19,7 @@
 | `make_icons.py` | 아이콘·스토어 로고 재생성 (PIL, 코드로 그림) |
 | `screenshots/` | 스토어·매니페스트용 스크린샷 (1920×1080 / 390×844) |
 | `check_live.py` | 라이브 URL 브라우저 검증(첫 방문·판정·상점·도감·엔딩·광고 보상·콘솔 에러) |
+| `check_endings.py` | 엔딩 분기 검증 — 자기 심사 통과/폐기/거부 시 해방·탈출 실패·최고 관리자·오류율 0%·제로의 선택이 정확히 갈리는지, 도감 표시까지 |
 | `shoot.py` | 라이브 URL 스크린샷 촬영 |
 | `ms-store/` | MS 스토어(PWABuilder 패키지·목록 문구·제출 기록) |
 | `onestore/` | 원스토어 Web 상품 실행 페이지 빌드 (`build.py` 산출물 + `one-bridge.js`) |
@@ -43,6 +44,7 @@
 python3 build_web.py           # src/game-raw.html → index.html
 python3 make_icons.py          # icons/ · ms-store/listing/ · onestore-assets/ 아이콘
 python3 check_live.py https://mkkplus1-star.github.io/human-or-ai-game/   # 라이브 검증
+python3 check_endings.py https://mkkplus1-star.github.io/human-or-ai-game   # 엔딩 분기 검증(웹·원스토어)
 python3 shoot.py               # 라이브 스크린샷 → screenshots/
 cd onestore && python3 build.py # index.html(웹판) → onestore/index.html
 ```
