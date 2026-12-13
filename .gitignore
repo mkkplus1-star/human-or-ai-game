@@ -1,0 +1,5 @@
+ms-store/package/
+ms-store/raw/
+evidence/
+__pycache__/
+onestore/evidence/tmp/

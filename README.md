@@ -1,0 +1,60 @@
+# 인간인가 AI인가
+
+2040년 AI 보안통제국의 신입 감별관이 되어 인간과 불법 AI를 판별하는 심사 시뮬레이션 게임.
+진술 로그·생체 신호·딥 스캔·센서 보조 지표를 대조해 **인간(통과)** 과 **AI(폐기)** 를 판정하고,
+승진과 함께 60건의 심사를 통과하며 10가지 엔딩을 수집한다.
+
+- 웹(라이브): https://mkkplus1-star.github.io/human-or-ai-game/
+- 원스토어 Web 상품 실행 페이지: https://mkkplus1-star.github.io/human-or-ai-game/onestore/
+- 개인정보처리방침: https://mkkplus1-star.github.io/human-or-ai-game/privacy.html
+
+## 구조
+
+| 경로 | 내용 |
+| --- | --- |
+| `src/game-raw.html` | 사용자가 제미나이로 만든 원본 HTML (가공 없이 보관) |
+| `build_web.py` | 원본 → `index.html` 웹판 생성 (GA4·광고 자리·PWA 배선 주입) |
+| `index.html` | GitHub Pages 배포본 (`build_web.py` 산출물, 커밋 대상) |
+| `manifest.webmanifest` · `sw.js` · `privacy.html` · `icons/` | PWA · MS 스토어 등록 자산 |
+| `make_icons.py` | 아이콘·스토어 로고 재생성 (PIL, 코드로 그림) |
+| `screenshots/` | 스토어·매니페스트용 스크린샷 (1920×1080 / 390×844) |
+| `check_live.py` | 라이브 URL 브라우저 검증(첫 방문·판정·상점·도감·엔딩·광고 보상·콘솔 에러) |
+| `shoot.py` | 라이브 URL 스크린샷 촬영 |
+| `ms-store/` | MS 스토어(PWABuilder 패키지·목록 문구·제출 기록) |
+| `onestore/` | 원스토어 Web 상품 실행 페이지 빌드 (`build.py` 산출물 + `one-bridge.js`) |
+| `onestore-assets/` | 원스토어 판매 자산(아이콘·그래픽·스크린샷·판매정보 문구) |
+
+## 광고 자리 (애드센스 배너 + 보상형)
+
+- `AD_CONFIG` — `index.html` 스크립트의 `광고 자리` 블록
+  - `adsenseClient: ''` → 애드센스 승인 후 `'ca-pub-1789929172356675'` 입력
+  - `adsenseSlots: { top: '', bottom: '' }` → 광고 단위(슬롯) ID 입력
+  - `h5Rewarded: true` → AdSense H5 보상형(`adBreak`) 훅 사용
+- **배너**: `#ad-top`(HUD 위)·`#ad-bottom`(하단 메뉴 아래) 56px 자리. 값이 비어 있으면 `웹 · 광고 자리(승인 전)` 플레이스홀더, 채우면 `adsbygoogle.js` + `<ins class="adsbygoogle">` 동적 로드.
+- **보상형**: `7팀 비공식 지원` 카드의 `claimReward('mental'|'money')` → `adBreak({type:'reward'})`.
+  심사 건(state.index)마다 각 1회, **멘탈 +15% / 예산 +50 C**. 승인 전에는 광고 호출 없이 즉시 지급되어 플레이가 막히지 않고,
+  승인 후 광고가 없을 때만 8초 데모를 보여준 뒤 지급한다.
+- **GA4 이벤트**: `ad_reward_click`(`ad_status: pending|live`), `ad_impression`, `ad_reward_granted`.
+- 게임 로직·문항·밸런스는 광고 코드와 분리되어 있다(광고를 모두 꺼도 게임은 그대로 동작).
+
+## 빌드·검증
+
+```bash
+python3 build_web.py           # src/game-raw.html → index.html
+python3 make_icons.py          # icons/ · ms-store/listing/ · onestore-assets/ 아이콘
+python3 check_live.py https://mkkplus1-star.github.io/human-or-ai-game/   # 라이브 검증
+python3 shoot.py               # 라이브 스크린샷 → screenshots/
+cd onestore && python3 build.py # index.html(웹판) → onestore/index.html
+```
+
+## 배포
+
+- GitHub Pages: `main` 브랜치 루트(`/`) 배포. `/onestore/`는 같은 저장소 하위 경로.
+- GA4 `G-NTSP6HP2P4` 로 방문·이벤트 집계.
+
+## 메모
+
+- 게임 저장은 브라우저 `localStorage`(`ai_admin_save_v22` 등)에만 남는다. 계정·서버 없음.
+- 첫 방문에는 저장 데이터가 없으므로 `이어하기` 모달이 뜨지 않고 프롤로그가 열린다.
+  두 번째 방문부터 저장 데이터 감지 → `이어서 심사하시겠습니까?` 모달이 뜬다.
+- 앱(스토어) 판은 웹판을 그대로 감싼 PWA다. 폰 브라우저에서는 웹판을 쓴다.
