@@ -436,7 +436,21 @@ def main() -> int:
         "updateHUD-tail",
     )
 
-    # 9) 꼬리: 서비스 워커
+    # 9) localStorage 방어 — 저장소가 막힌 환경(시크릿·정책·용량 초과)에서 부팅이 죽지 않게
+    html = must_replace(
+        html,
+        "  if (localStorage.getItem(SAVE_KEY)) localStorage.removeItem(SAVE_KEY);",
+        "  try { if (localStorage.getItem(SAVE_KEY)) localStorage.removeItem(SAVE_KEY); } catch (e) {}",
+        "boot-storage",
+    )
+    html = must_replace(
+        html,
+        "  if (minigameTimer) clearInterval(minigameTimer);\n  localStorage.removeItem(SAVE_KEY);",
+        "  if (minigameTimer) clearInterval(minigameTimer);\n  try { localStorage.removeItem(SAVE_KEY); } catch (e) {}",
+        "reset-storage",
+    )
+
+    # 10) 꼬리: 서비스 워커
     html = must_replace(html, "</script>\n</body>\n</html>", BODY_TAIL + "</html>", "body-tail")
 
     OUT.write_text(html, encoding="utf-8")
@@ -455,6 +469,7 @@ def main() -> int:
         ("canonical", "https://mkkplus1-star.github.io/human-or-ai-game/" in html),
         ("게임 원문 보존(엔딩 10종)", "ENDINGS_INFO" in html and "END_LOOP" in html),
         ("게임 원문 보존(사건 풀)", "const CASE_POOL" in html),
+        ("localStorage 방어", html.count("catch (e) {}") >= 8 and "try { localStorage.removeItem(SAVE_KEY); }" in html),
     ]
     for name, ok in checks:
         print(("OK   " if ok else "FAIL ") + name)

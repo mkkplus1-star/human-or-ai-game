@@ -2564,7 +2564,7 @@ function unlockEnding(endingId) {
 function resetRun() {
   modalQueue = [];
   if (minigameTimer) clearInterval(minigameTimer);
-  localStorage.removeItem(SAVE_KEY);
+  try { localStorage.removeItem(SAVE_KEY); } catch (e) {}
   state = createDefaultState();
   document.getElementById('modal').style.display = 'none';
   document.getElementById('btn-pass').innerText = "인간 (통과 승인)";
@@ -4222,7 +4222,7 @@ if (existingSave) {
   state = existingSave;
   showStartChoice();
 } else {
-  if (localStorage.getItem(SAVE_KEY)) localStorage.removeItem(SAVE_KEY);
+  try { if (localStorage.getItem(SAVE_KEY)) localStorage.removeItem(SAVE_KEY); } catch (e) {}
   renderCard();
   showOpeningPrologue();
 }</script>
