@@ -1,0 +1,108 @@
+{
+  "url": "https://mkkplus1-star.github.io/human-or-ai-game/onestore/",
+  "info": {
+    "buildFlag": true,
+    "bridge": true,
+    "placements": {
+      "exp": "",
+      "stamina": "",
+      "money": "",
+      "interstitial": ""
+    },
+    "mode": "onestore",
+    "adTop": false,
+    "adBottom": false,
+    "rewardMentalHidden": true,
+    "noteShown": true,
+    "badge": "광고 자리(승인 전)",
+    "adsenseStrings": 0,
+    "manifest": false,
+    "canonical": "https://mkkplus1-star.github.io/human-or-ai-game/onestore/"
+  },
+  "results": [
+    {
+      "name": "원스토어 빌드 플래그",
+      "ok": true,
+      "detail": true
+    },
+    {
+      "name": "one-bridge 브리지 로드",
+      "ok": true,
+      "detail": true
+    },
+    {
+      "name": "광고 모드 onestore",
+      "ok": true,
+      "detail": "onestore"
+    },
+    {
+      "name": "상단 배너 자리 숨김",
+      "ok": true,
+      "detail": false
+    },
+    {
+      "name": "하단 배너 자리 숨김",
+      "ok": true,
+      "detail": false
+    },
+    {
+      "name": "지면 발급 전 보상 버튼 숨김",
+      "ok": true,
+      "detail": true
+    },
+    {
+      "name": "지면 대기 안내 문구 표시",
+      "ok": true,
+      "detail": true
+    },
+    {
+      "name": "외부 광고 문자열 0건",
+      "ok": true,
+      "detail": 0
+    },
+    {
+      "name": "PWA 배선 제거",
+      "ok": true,
+      "detail": false
+    },
+    {
+      "name": "canonical = /onestore/",
+      "ok": true,
+      "detail": "https://mkkplus1-star.github.io/human-or-ai-game/onestore/"
+    },
+    {
+      "name": "게임 카드 렌더",
+      "ok": true,
+      "detail": "FILE #CASE-042 / 이준혁 · 물류 작업자"
+    },
+    {
+      "name": "판정 1회 동작(다음 사건)",
+      "ok": true,
+      "detail": {
+        "before": {
+          "i": 0,
+          "t": 0
+        },
+        "after": {
+          "i": 1,
+          "t": 15
+        }
+      }
+    },
+    {
+      "name": "외부 광고 요청 0건",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "콘솔 에러 0건",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "페이지 예외 0건",
+      "ok": true,
+      "detail": []
+    }
+  ]
+}

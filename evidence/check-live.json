@@ -1,0 +1,105 @@
+{
+  "url": "https://mkkplus1-star.github.io/human-or-ai-game/",
+  "results": [
+    {
+      "name": "첫 방문에 이어하기 모달이 뜨지 않음",
+      "ok": true,
+      "detail": "🌐 인간인가 AI인가 — 2040년 AI 보안통제국 신입 감별관 임용 《인간인가 AI인가》 프롤로그: 경계의 심판관 2040년, 인간과 구별할 "
+    },
+    {
+      "name": "프롤로그 팝업 표시",
+      "ok": true,
+      "detail": "🌐 인간인가 AI인가 — 2040년 AI 보안통제국 신입 감별관 임용 《인간인가 AI인가》 프롤로그: 경계의 심판관 2040년, 인간과 구별할 "
+    },
+    {
+      "name": "첫 사건 카드 렌더",
+      "ok": true,
+      "detail": "FILE #CASE-159"
+    },
+    {
+      "name": "딥 스캔 결과 표시",
+      "ok": true,
+      "detail": "[딥 스캔] 인식 처리 모듈이 결합된 개체."
+    },
+    {
+      "name": "정답 판정 → 승진 포인트 증가·다음 사건",
+      "ok": true,
+      "detail": "{'전': {'trust': 0, 'index': 0, 'mental': 100, 'money': 120}, '후': {'trust': 15, 'index': 1}}"
+    },
+    {
+      "name": "오답 판정 → 페널티(멘탈 또는 예산 감소)",
+      "ok": true,
+      "detail": "{'전': {'trust': 15, 'index': 1, 'mental': 100, 'money': 145}, '후': {'mental': 100, 'money': 115}}"
+    },
+    {
+      "name": "보상형(멘탈) 즉시 지급 +15%",
+      "ok": true,
+      "detail": "{'mental': 65, 'claims': {'caseIndex': 2, 'mental': 1, 'money': 0}, 'log': '🎁 7팀 비공식 지원: 멘탈 회복권 사용 완료! (멘탈 +15%)'}"
+    },
+    {
+      "name": "같은 사건에서 멘탈 보상 1회 제한",
+      "ok": true,
+      "detail": "True"
+    },
+    {
+      "name": "보상형(예산) 즉시 지급 +50 C",
+      "ok": true,
+      "detail": "{'money': 150, 'claims': {'caseIndex': 2, 'mental': 1, 'money': 1}}"
+    },
+    {
+      "name": "다음 사건에서 보상 다시 열림",
+      "ok": true,
+      "detail": "True"
+    },
+    {
+      "name": "상점 열림·장비 구매",
+      "ok": true,
+      "detail": "{'items': 12, 'state': {'poly': True, 'money': 880}}"
+    },
+    {
+      "name": "상담(-40 C, 멘탈 +50%)",
+      "ok": true,
+      "detail": "{'mental': 90, 'money': 60}"
+    },
+    {
+      "name": "도감·엔딩 모달",
+      "ok": true,
+      "detail": "🏆 엔딩 달성 현황 (0 / 10)  달성한 엔딩은 회차를 초기화해도 브"
+    },
+    {
+      "name": "콘솔 에러 0건",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "페이지 예외 0건",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "엔딩 화면 표시",
+      "ok": true,
+      "detail": "✨ 새로운 엔딩 해금! (누적 수집: 1 / 10) 엔딩 1: 부서진 거울 (자아 붕괴) 최종 직급 수습 감"
+    },
+    {
+      "name": "새로고침 후 '이어서 심사하시겠습니까?' 모달",
+      "ok": true,
+      "detail": "🌐 인간인가 AI인가 — 저장 데이터 발견 이어서 심사하시겠습니까? 현재"
+    },
+    {
+      "name": "이어하기 정상 복원",
+      "ok": true,
+      "detail": "{'mental': 80, 'idx': 2, 'id': 'FILE #CASE-1002'}"
+    },
+    {
+      "name": "localStorage 차단 환경에서도 실행",
+      "ok": true,
+      "detail": "FILE #CASE-1003"
+    },
+    {
+      "name": "localStorage 차단 시 콘솔/예외 없음",
+      "ok": true,
+      "detail": "{'console': [], 'page': []}"
+    }
+  ]
+}
