@@ -1,5 +1,5 @@
 {
-  "url": "https://mkkplus1-star.github.io/human-or-ai-game/",
+  "url": "http://127.0.0.1:8765/index.html",
   "results": [
     {
       "name": "첫 방문에 이어하기 모달이 뜨지 않음",
@@ -29,7 +29,7 @@
     {
       "name": "오답 판정 → 페널티(멘탈 또는 예산 감소)",
       "ok": true,
-      "detail": "{'전': {'trust': 15, 'index': 1, 'mental': 100, 'money': 145}, '후': {'mental': 85, 'money': 115}}"
+      "detail": "{'전': {'trust': 15, 'index': 1, 'mental': 100, 'money': 145}, '후': {'mental': 100, 'money': 115}}"
     },
     {
       "name": "보상형(멘탈) 즉시 지급 +15%",
@@ -64,7 +64,7 @@
     {
       "name": "도감·엔딩 모달",
       "ok": true,
-      "detail": "🏆 엔딩 달성 현황 (0 / 10)  달성한 엔딩은 회차를 초기화해도 브"
+      "detail": "🏆 엔딩 달성 현황 (0 / 11)  달성한 엔딩은 회차를 초기화해도 브"
     },
     {
       "name": "콘솔 에러 0건",
@@ -79,7 +79,7 @@
     {
       "name": "엔딩 화면 표시",
       "ok": true,
-      "detail": "✨ 새로운 엔딩 해금! (누적 수집: 1 / 10) 엔딩 1: 부서진 거울 (자아 붕괴) 최종 직급 수습 감"
+      "detail": "✨ 새로운 엔딩 해금! (누적 수집: 1 / 11) 엔딩 1: 부서진 거울 (자아 붕괴) 최종 직급 수습 감"
     },
     {
       "name": "새로고침 후 '이어서 심사하시겠습니까?' 모달",
@@ -89,12 +89,12 @@
     {
       "name": "이어하기 정상 복원",
       "ok": true,
-      "detail": "{'mental': 80, 'idx': 2, 'id': 'FILE #CASE-1009'}"
+      "detail": "{'mental': 80, 'idx': 2, 'id': 'FILE #CASE-141'}"
     },
     {
       "name": "localStorage 차단 환경에서도 실행",
       "ok": true,
-      "detail": "FILE #CASE-042"
+      "detail": "FILE #CASE-157"
     },
     {
       "name": "localStorage 차단 시 콘솔/예외 없음",

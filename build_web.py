@@ -23,7 +23,7 @@ SRC = HERE / "src" / "game-raw.html"
 OUT = HERE / "index.html"
 
 HEAD_EXTRA = """<title>인간인가 AI인가</title>
-    <meta name="description" content="2040년 AI 보안통제국의 신입 감별관이 되어 인간과 불법 AI를 판별하는 심사 시뮬레이션. 진술 로그·생체 신호·딥 스캔을 대조해 통과와 폐기를 결정하고, 승진과 함께 10가지 엔딩을 수집하는 무료 웹게임.">
+    <meta name="description" content="2040년 AI 보안통제국의 신입 감별관이 되어 인간과 불법 AI를 판별하는 심사 시뮬레이션. 진술 로그·생체 신호·딥 스캔을 대조해 통과와 폐기를 결정하고, 승진과 함께 11가지 엔딩을 수집하는 무료 웹게임.">
     <meta property="og:title" content="인간인가 AI인가">
     <meta property="og:description" content="인간과 구별되지 않는 AI를 판별하는 심사 시뮬레이션 — 진술·생체 신호·딥 스캔으로 판정하고 60건의 심사를 통과하세요.">
     <meta property="og:type" content="website">
@@ -395,11 +395,11 @@ def main() -> int:
 
     # 5) 보상 카드 + 하단 광고 자리
     html = must_replace(html, "  <!-- 하단 메뉴 -->", REWARD_CARD, "footer-nav")
-    tail_anchor = """    <button class="nav-btn" onclick="openEndings()">🏆 엔딩(<span id="end-count">0</span>/10)</button>
+    tail_anchor = """    <button class="nav-btn" onclick="openEndings()">🏆 엔딩(<span id="end-count">0</span>/11)</button>
   </div>
 </div>
 """
-    tail_new = """    <button class="nav-btn" onclick="openEndings()">🏆 엔딩(<span id="end-count">0</span>/10)</button>
+    tail_new = """    <button class="nav-btn" onclick="openEndings()">🏆 엔딩(<span id="end-count">0</span>/11)</button>
   </div>
   <!-- 하단 광고 자리 (애드센스 승인 전: 플레이스홀더) -->
   <div class="ad-slot" id="ad-bottom"></div>
@@ -467,7 +467,8 @@ def main() -> int:
         ("PWA manifest", 'rel="manifest"' in html),
         ("서비스워커 등록", "navigator.serviceWorker.register" in html),
         ("canonical", "https://mkkplus1-star.github.io/human-or-ai-game/" in html),
-        ("게임 원문 보존(엔딩 10종)", "ENDINGS_INFO" in html and "END_LOOP" in html),
+        ("게임 원문 보존(엔딩 11종)", "ENDINGS_INFO" in html and "END_LOOP" in html
+         and "END_FUGITIVE" in html and "END_ESCAPE_FAIL" in html),
         ("게임 원문 보존(사건 풀)", "const CASE_POOL" in html),
         ("localStorage 방어", html.count("catch (e) {}") >= 8 and "try { localStorage.removeItem(SAVE_KEY); }" in html),
     ]
