@@ -74,18 +74,9 @@ ONESTORE_ADS = '''  // ---------- 원스토어 H5 Game SDK (리워드) ---------
       return { ok: false, reason: 'failed' };
     }
 
-    // 게임 서버(SSV 포스트백)가 없으므로 광고 서버의 보상 수신 여부를 조회해 확인한다.
-    if (b.getRewardStatus && !(b.isSupported && !b.isSupported('getRewardStatus'))) {
-      let confirmed = false;
-      for (let i = 0; i < 15; i++) {
-        let st;
-        try { st = await b.getRewardStatus(requestId); } catch (e) { st = null; }
-        if (st && st.status === 'received') { confirmed = true; break; }
-        if (st && st.status === 'failed') break;
-        await new Promise(function (s) { setTimeout(s, 2000); });
-      }
-      if (!confirmed) return { ok: false, reason: 'not-confirmed' };
-    }
+    // 정적 웹 게임이라 SSV 콜백 서버가 없다 — 시청 완료(rewarded)를 받으면 그대로 지급한다.
+    // (예전에는 getRewardStatus(SSV)를 30초 폴링해, 콜백 서버가 없으면 영영 received 가 되지 않아
+    //  끝까지 본 사람에게 '보상 확인 지연' 실패가 났다. 지금은 폴링하지 않는다.)
     gtagEvent('ad_impression', { reward_type: type, env: 'onestore' });
     return { ok: true, reason: 'rewarded' };
   }
@@ -474,12 +465,13 @@ checks = [
     ("one-bridge 태그", 'src="./one-bridge.js"' in html),
     ("광고 모드 고정", "mode: 'onestore'" in html),
     ("원스토어 지면 배선", "onestorePlacement" in html),
-    ("보상 수신 확인", "getRewardStatus" in html),
+    ("리워드 호출 경로", "async function onestoreRewarded(type)" in html),
     ("배너 자리 숨김", "function hideAllAdAreas()" in html),
     ("보상 버튼 숨김 클래스", "sponsor-ad-btn reward-btn" in html),
     ("전면광고 가드", "function interstitialOnMilestone(judged)" in html and "INT_GATE" in html),
     ("전면광고 대기열(팝업 뒤)", "function flushPendingInterstitial()" in html and "flushPendingInterstitial();" in html),
     ("전면광고 호출 지점(10건 단위)", "queueMilestoneInterstitial(state.index)" in html),
+    ("보상 즉시 지급(SSV 폴링 없음)", "getRewardStatus(requestId)" not in html),
     ("안내 문구", "onestore-ad-note" in html),
     ("애드센스 제거", "adsbygoogle" not in html and "pagead2.googlesyndication" not in html),
     ("광고 호스트 문자열 0", "googlesyndication" not in html and "daumcdn" not in html),
