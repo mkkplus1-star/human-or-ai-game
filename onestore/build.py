@@ -296,7 +296,7 @@ html = must_replace(
     "const AD_CONFIG = {\n  adsenseClient: '',",
     "const AD_CONFIG = {\n"
     "  mode: 'onestore',                         // 원스토어 빌드 고정 — 웹 외부 광고 분기 차단\n"
-    "  onestore: { placements: { mental: '', money: '', interstitial: '' } },\n"
+    "  onestore: { placements: { mental: '', money: '', scan: '', interstitial: '' } },\n"
     "  adsenseClient: '',",
     "AD_CONFIG",
 )

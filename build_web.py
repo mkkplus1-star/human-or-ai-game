@@ -135,7 +135,8 @@ const AD_CONFIG = {
   demoSeconds: 8,                           // 승인 후 광고가 없을 때만 쓰는 짧은 대기
   rewards: {
     mental: { icon: '📺', title: '멘탈 회복권 시청 · 멘탈 +15%' },
-    money:  { icon: '📺', title: '야간 수당 지원 시청 · 예산 +50 C' }
+    money:  { icon: '📺', title: '야간 수당 지원 시청 · 예산 +50 C' },
+    scan:   { icon: '📺', title: '딥 스캔 시청 · 정밀 메모리 데이터 열람' }
   }
 };
 

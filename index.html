@@ -348,7 +348,7 @@
       </div>
     </div>
 
-    <button class="btn-scan" id="btn-scan" onclick="useDeepScan()">🔍 [딥 스캔] 정밀 메모리 데이터 열람 (무료/보상)</button>
+    <button class="btn-scan" id="btn-scan" onclick="useDeepScan()">🔍 [딥 스캔] 정밀 메모리 데이터 열람 (광고 시청 후 열람)</button>
     <div class="scan-box" id="scan-result"></div>
     <button class="btn-scan" id="btn-verdict" style="color:var(--purple); border-color:var(--purple); display:none;" onclick="buyVerdict()"></button>
     <div class="scan-box" id="verdict-result" style="background:rgba(188,140,255,0.12); border-color:var(--purple); color:#d2a8ff;"></div>
@@ -3399,7 +3399,25 @@ function renderCard() {
   }
 }
 
-function useDeepScan() {
+let _scanBusy = false;
+async function useDeepScan() {
+  if (state.scanUsed || _scanBusy) return;
+  // 딥 스캔은 보상형 광고를 끝까지 봐야 열린다(케이스당 1회, 같은 케이스 재열람은 무광고).
+  // 웹 승인 전 데모 모드에서는 기존 보상 버튼과 같이 즉시 열린다.
+  _scanBusy = true;
+  const scanBtn = document.getElementById('btn-scan');
+  const scanBtnText = scanBtn ? scanBtn.innerText : '';
+  if (scanBtn) { scanBtn.disabled = true; scanBtn.innerText = '📺 광고 확인 중…'; }
+  let ad = { ok: false, reason: 'error' };
+  try { ad = await AdBridge.showRewarded('scan'); } catch (e) {}
+  _scanBusy = false;
+  if (scanBtn) { scanBtn.disabled = false; scanBtn.innerText = scanBtnText; }
+  if (!ad.ok) {
+    state.lastLog = '📺 [광고] ' + adFailMessage(ad.reason) + ' 딥 스캔은 열리지 않았습니다.';
+    state.lastLogType = 'bad';
+    updateHUD();
+    return;
+  }
   if (state.scanUsed) return;
   sfxScan();
   spawnFloatText('🔍 DEEP SCAN', '#f2cc60', 0);
@@ -3974,7 +3992,8 @@ const AD_CONFIG = {
   demoSeconds: 8,                           // 승인 후 광고가 없을 때만 쓰는 짧은 대기
   rewards: {
     mental: { icon: '📺', title: '멘탈 회복권 시청 · 멘탈 +15%' },
-    money:  { icon: '📺', title: '야간 수당 지원 시청 · 예산 +50 C' }
+    money:  { icon: '📺', title: '야간 수당 지원 시청 · 예산 +50 C' },
+    scan:   { icon: '📺', title: '딥 스캔 시청 · 정밀 메모리 데이터 열람' }
   }
 };
 

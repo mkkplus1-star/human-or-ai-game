@@ -7,11 +7,12 @@
 import { createSDK } from "https://h5sdk.onestore.net/lib/v1.2.0/onestore-h5-sdk.min.js";
 
 // 지면 ID — ONEconsole > 앱 수익화 > 인앱 광고 에서 발급된 상용 ID (2026-12-14 발급분).
-// 리워드 지면 1개를 멘탈 회복·야간 수당 2버튼이 공용으로 쓴다(시청 1회 = 노출 1회).
-// 이 게임의 보상 키는 mental·money 2종이라 exp·stamina 자리를 두지 않는다.
+// 리워드 지면 1개를 멘탈 회복·야간 수당·딥 스캔이 공용으로 쓴다(시청 1회 = 노출 1회).
+// 이 게임의 보상 키는 mental·money·scan 3종이라 exp·stamina 자리를 두지 않는다.
 const PLACEMENTS = {
   mental: "xCVMV-338L-4MGR-2WR3",
   money: "xCVMV-338L-4MGR-2WR3",
+  scan: "xCVMV-338L-4MGR-2WR3",
   interstitial: "xGJYD-EY2R-9GSH-AT2E"
 };
 
