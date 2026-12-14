@@ -124,7 +124,7 @@ with sync_playwright() as p:
     rec("판정 1회 동작(다음 사건)", after["i"] == before["i"] + 1, {"before": before, "after": after})
 
     # ---------- 원스토어 전면(인터스티셜) 광고 노출 타이밍 ----------
-    # 가짜 브리지(호출 기록)로 10건 단위·초반 보호·90초 쿨다운·일 4회 상한·팝업 뒤 노출·실패 무영향을 확인한다.
+    # 가짜 브리지(호출 기록)로 15건 단위·초반 보호·180초 쿨다운·일 3회 상한·팝업 뒤 노출·실패 무영향을 확인한다.
     ad = pg.evaluate("""(() => {
       const real = window.__ONESTORE_ADS__;
       const KEY = 'humanOrAiInt.v1';
@@ -149,24 +149,29 @@ with sync_playwright() as p:
       };
       const out = { phase: {} };
       try {
-        // A) 게이트: 10건 단위만 · 10건 미만·50건 초과는 호출 안 함
+        // A) 게이트: 15건 단위만 · 15건 미만·45건 초과는 호출 안 함
         window.__ONESTORE_ADS__ = mk();
         clearSt();
-        out.phase.case9 = AdBridge.interstitialOnMilestone(9);
-        out.phase.case15 = AdBridge.interstitialOnMilestone(15);
+        out.phase.case14 = AdBridge.interstitialOnMilestone(14);
+        out.phase.case20 = AdBridge.interstitialOnMilestone(20);
         out.phase.case60 = AdBridge.interstitialOnMilestone(60);
         out.phase.beforeAny = calls.length;
-        out.phase.case10 = AdBridge.interstitialOnMilestone(10);
-        out.phase.after10 = calls.length;
+        out.phase.case15 = AdBridge.interstitialOnMilestone(15);
+        out.phase.after15 = calls.length;
         out.phase.first = calls[0] ? { placementId: calls[0].placementId, tag: calls[0].tag } : null;
-        // B) 90초 쿨다운 → 91초 경과 시 노출
-        out.phase.cooldown = AdBridge.interstitialOnMilestone(20);
+        // B) 180초 쿨다운 — 179초는 막히고 181초 경과 시 노출
+        out.phase.cooldown = AdBridge.interstitialOnMilestone(30);
         out.phase.afterCooldown = calls.length;
-        setSt({ date: today, count: 1, last: Date.now() - 91000 });
-        out.phase.case20 = AdBridge.interstitialOnMilestone(20);
+        setSt({ date: today, count: 1, last: Date.now() - 179000 });
+        out.phase.beforeGap = AdBridge.interstitialOnMilestone(30);
+        setSt({ date: today, count: 1, last: Date.now() - 181000 });
+        out.phase.case30 = AdBridge.interstitialOnMilestone(30);
         out.phase.afterElapsed = calls.length;
-        // C) 하루 4회 상한
-        setSt({ date: today, count: 4, last: Date.now() - 200000 });
+        // C) 하루 3회 상한 — 3번째는 허용, 4번째는 차단
+        setSt({ date: today, count: 2, last: Date.now() - 200000 });
+        out.phase.thirdOk = AdBridge.interstitialOnMilestone(45);
+        out.phase.afterThird = calls.length;
+        setSt({ date: today, count: 3, last: Date.now() - 200000 });
         out.phase.capped = AdBridge.interstitialShow('capped');
         out.phase.afterCap = calls.length;
         // D) 전면 지면 ID 없음 / SDK 미지원 → 요청 안 함
@@ -181,7 +186,7 @@ with sync_playwright() as p:
         out.phase.failRequested = AdBridge.interstitialOnMilestone(30);
         clearSt();
         window.__ONESTORE_ADS__ = mk({ throw: true });
-        out.phase.throwRequested = AdBridge.interstitialOnMilestone(40);
+        out.phase.throwRequested = AdBridge.interstitialOnMilestone(45);
         // F) 웹 모드에서는 요청 안 함
         clearSt();
         window.__ONESTORE_ADS__ = mk();
@@ -189,10 +194,10 @@ with sync_playwright() as p:
         AD_CONFIG.mode = 'web';
         out.phase.webMode = AdBridge.interstitialShow('web');
         AD_CONFIG.mode = mode;
-        // G) 배선: 10건째 판정 → 팝업 떠 있는 동안은 0회, 팝업을 닫으면 1회
+        // G) 배선: 15건째 판정 → 팝업 떠 있는 동안은 0회, 팝업을 닫으면 1회
         clearSt();
         modalQueue = [];
-        state.index = 9;
+        state.index = 14;
         state.mental = 100;
         state.money = 500;
         state.gameEnded = false;
@@ -218,16 +223,18 @@ with sync_playwright() as p:
       return out;
     })()""")
     ph = (ad or {}).get("phase", {}) or {}
-    rec("전면: 10건 미만·비단위 미호출", ph.get("beforeAny") == 0 and ph.get("case9") is False
-        and ph.get("case15") is False and ph.get("case60") is False,
-        {"case9": ph.get("case9"), "case15": ph.get("case15"), "case60": ph.get("case60"), "calls": ph.get("beforeAny")})
-    rec("전면: 10건째 1회 호출", ph.get("case10") is True and ph.get("after10") == 1,
-        {"case10": ph.get("case10"), "n": ph.get("after10")})
+    rec("전면: 15건 미만·비단위·45건 초과 미호출", ph.get("beforeAny") == 0 and ph.get("case14") is False
+        and ph.get("case20") is False and ph.get("case60") is False,
+        {"case14": ph.get("case14"), "case20": ph.get("case20"), "case60": ph.get("case60"), "calls": ph.get("beforeAny")})
+    rec("전면: 15건째 1회 호출", ph.get("case15") is True and ph.get("after15") == 1,
+        {"case15": ph.get("case15"), "n": ph.get("after15")})
     rec("전면: 지면 ID = xGJYD-EY2R-9GSH-AT2E", (ph.get("first") or {}).get("placementId") == "xGJYD-EY2R-9GSH-AT2E", ph.get("first"))
-    rec("전면: 90초 쿨다운 차단", ph.get("cooldown") is False and ph.get("afterCooldown") == 1, ph.get("afterCooldown"))
-    rec("전면: 쿨다운 경과 후 20건째 노출", ph.get("case20") is True and ph.get("afterElapsed") == 2, ph.get("afterElapsed"))
-    rec("전면: 하루 4회 상한", ph.get("capped") is False and ph.get("afterCap") == 2,
-        {"capped": ph.get("capped"), "n": ph.get("afterCap")})
+    rec("전면: 180초 쿨다운 차단", ph.get("cooldown") is False and ph.get("beforeGap") is False and ph.get("afterCooldown") == 1,
+        {"cooldown": ph.get("cooldown"), "beforeGap": ph.get("beforeGap"), "n": ph.get("afterCooldown")})
+    rec("전면: 쿨다운 경과 후 30건째 노출", ph.get("case30") is True and ph.get("afterElapsed") == 2, ph.get("afterElapsed"))
+    rec("전면: 하루 3회 상한(3번째 허용·4번째 차단)", ph.get("thirdOk") is True and ph.get("afterThird") == 3
+        and ph.get("capped") is False and ph.get("afterCap") == 3,
+        {"thirdOk": ph.get("thirdOk"), "n3": ph.get("afterThird"), "capped": ph.get("capped"), "n4": ph.get("afterCap")})
     rec("전면: 지면 ID 없으면 요청 안 함", ph.get("noPlacement") is False, ph.get("noPlacement"))
     rec("전면: SDK 미지원이면 요청 안 함", ph.get("unsupported") is False, ph.get("unsupported"))
     rec("전면: SDK 거부·예외에도 진행", ph.get("failRequested") is True and ph.get("throwRequested") is False,
@@ -235,8 +242,8 @@ with sync_playwright() as p:
     rec("전면: 웹 모드 미노출", ph.get("webMode") is False, ph.get("webMode"))
     ad_ = ph.get("afterDecide") or {}
     ac = ph.get("afterClose") or {}
-    rec("전면: 판정 팝업 떠 있는 동안 미노출", ad_.get("index") == 10 and ad_.get("modalOpen") is True and ad_.get("calls") == 0, ad_)
-    rec("전면: 팝업 닫으면 10건째 1회 노출", ac.get("calls") == 1 and (ac.get("last") or {}).get("tag") == "case10", ac)
+    rec("전면: 판정 팝업 떠 있는 동안 미노출", ad_.get("index") == 15 and ad_.get("modalOpen") is True and ad_.get("calls") == 0, ad_)
+    rec("전면: 팝업 닫으면 15건째 1회 노출", ac.get("calls") == 1 and (ac.get("last") or {}).get("tag") == "case15", ac)
 
     # 광고 호스트 요청 확인 (원스토어 SDK는 앱 웹뷰 밖에서 Platform Not Supported)
     bad_hosts = sorted(h for h in hosts if "doubleclick" in h or "googlesyndication" in h or "adservice" in h)

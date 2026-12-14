@@ -98,12 +98,12 @@ ONESTORE_ADS = '''  // ---------- 원스토어 H5 Game SDK (리워드) ---------
   function isLimited() { return adsLimited; }
 
   // ---------- 원스토어 전면(인터스티셜) 광고 — 노출 타이밍 가드 ----------
-  // 노출 시점은 게임 흐름이 정한다(심사 10·20·30·40·50건째). 아래 가드가 한 번 더 막는다.
+  // 노출 시점은 게임 흐름이 정한다(심사 15·30·45건째). 아래 가드가 한 번 더 막는다.
   //   · 원스토어 빌드 + 전면 지면 ID가 있을 때만 — 웹판은 요청 자체를 하지 않는다
-  //   · 초반 보호: 9건까지는 부르지 않는다(10건 단위부터)
-  //   · 90초 쿨다운 · 로컬 날짜 기준 하루 4회 상한
+  //   · 초반 보호: 14건까지는 부르지 않는다(15건 단위부터)
+  //   · 180초(3분) 쿨다운 · 로컬 날짜 기준 하루 3회 상한
   //   · SDK 미지원/에러/타임아웃은 게임 진행에 영향이 없다(비차단)
-  const INT_GATE = { minJudged: 10, step: 10, maxJudged: 50, minGapMs: 90000, dailyCap: 4, key: 'humanOrAiInt.v1' };
+  const INT_GATE = { minJudged: 15, step: 15, maxJudged: 45, minGapMs: 180000, dailyCap: 3, key: 'humanOrAiInt.v1' };
   const intMem = { last: 0, date: '', count: 0 };   // localStorage가 막힌 웹뷰에서 쓰는 세션 기억
 
   function intLoad() {
@@ -161,7 +161,7 @@ ONESTORE_ADS = '''  // ---------- 원스토어 H5 Game SDK (리워드) ---------
     } catch (e) { return false; }   // 광고가 안 떠도 다음 사건은 그대로 진행
   }
 
-  // 심사 10건 단위(10·20·30·40·50건째)에만 요청한다. 팝업 닫힘 시점은 flushPendingInterstitial이 정한다.
+  // 심사 15건 단위(15·30·45건째)에만 요청한다. 팝업 닫힘 시점은 flushPendingInterstitial이 정한다.
   function interstitialOnMilestone(judged) {
     try {
       const n = Math.floor(Number(judged));
@@ -321,13 +321,13 @@ html = must_replace(html, "  return { init, showRewarded };",
 
 # 5-b) 전면광고 대기열 — 판정 팝업이 모두 닫힌 뒤에 한 번만 띄운다.
 QUEUE_BLOCK = '''
-// ---------- 원스토어 전면(인터스티셜) 광고 — 심사 10건 단위 노출 ----------
+// ---------- 원스토어 전면(인터스티셜) 광고 — 심사 15건 단위 노출 ----------
 // 판정 직후에는 승진·지침·오판·폐기 반응·뉴스 팝업이 겹치므로, 팝업이 모두 닫힌
 // 뒤(closeModal 마지막 호출)에 한 번만 요청한다. 팝업이 남아 있으면 기다린다.
 var pendingMilestoneAd = null;
 function queueMilestoneInterstitial(judged) {
   var n = Math.floor(Number(judged));
-  if (!Number.isFinite(n) || n < 10 || n > 50 || n % 10 !== 0) return;
+  if (!Number.isFinite(n) || n < 15 || n > 45 || n % 15 !== 0) return;
   try { saveState(); } catch (e) {}   // 전면광고가 화면을 덮기 전에 진행 상황을 먼저 저장한다
   pendingMilestoneAd = 'case' + n;
 }
@@ -359,7 +359,7 @@ DECIDE_OLD = """  renderCard();
 
 function triggerFinalEnding(choice) {"""
 DECIDE_NEW = """  renderCard();
-  queueMilestoneInterstitial(state.index);   // 원스토어 전면광고: 10·20·30·40·50건째
+  queueMilestoneInterstitial(state.index);   // 원스토어 전면광고: 15·30·45건째
   flushPendingInterstitial();
 }
 
@@ -470,7 +470,7 @@ checks = [
     ("보상 버튼 숨김 클래스", "sponsor-ad-btn reward-btn" in html),
     ("전면광고 가드", "function interstitialOnMilestone(judged)" in html and "INT_GATE" in html),
     ("전면광고 대기열(팝업 뒤)", "function flushPendingInterstitial()" in html and "flushPendingInterstitial();" in html),
-    ("전면광고 호출 지점(10건 단위)", "queueMilestoneInterstitial(state.index)" in html),
+    ("전면광고 호출 지점(15건 단위)", "queueMilestoneInterstitial(state.index)" in html),
     ("보상 즉시 지급(SSV 폴링 없음)", "getRewardStatus(requestId)" not in html),
     ("안내 문구", "onestore-ad-note" in html),
     ("애드센스 제거", "adsbygoogle" not in html and "pagead2.googlesyndication" not in html),
