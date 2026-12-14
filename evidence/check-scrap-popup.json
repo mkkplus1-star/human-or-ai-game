@@ -1,15 +1,15 @@
 {
-  "url": "http://127.0.0.1:8766/index.html",
+  "url": "https://mkkplus1-star.github.io/human-or-ai-game/",
   "results": [
     {
       "item": "폐기 대상 사건 확보",
       "ok": true,
-      "detail": "{'directiveMatch': 'scrap', 'trueType': 'AI', 'id': 'CASE-159'}"
+      "detail": "{'directiveMatch': 'scrap', 'trueType': 'AI', 'id': 'CASE-141'}"
     },
     {
       "item": "폐기 판정 반응 팝업 표시",
       "ok": true,
-      "detail": "🔴 폐기 판정 집행 기록\n진선호 — 폐기\n대상자의 표정이 한순간 무너졌다가, 곧 기계처럼 평탄해졌습니다. 폐기실 문이 열리는 소리가 났습니다.\n\n✅ 불법 AI를 회수했습니다. (+15 포인트)\n확인하고 심사 계속하기"
+      "detail": "🔴 폐기 판정 집행 기록\n조세민 — 폐기\n대상자의 표정이 한순간 무너졌다가, 곧 기계처럼 평탄해졌습니다. 폐기실 문이 열리는 소리가 났습니다.\n\n✅ 불법 개조 로봇을 회수했습니다. (+15 포인트)\n확인하고 심사 계속하기"
     },
     {
       "item": "팝업 버튼 1개",
@@ -24,7 +24,7 @@
     {
       "item": "팝업 닫은 뒤 다음 사건 진행",
       "ok": true,
-      "detail": "{'before': {'index': 0, 'trust': 0}, 'after': {'index': 1, 'trust': 15, 'sanity': 100, 'money': 145}, '닫은 팝업': 1, '카드': '오하린 · 경매사'}"
+      "detail": "{'before': {'index': 1, 'trust': 15}, 'after': {'index': 2, 'trust': 30, 'sanity': 100, 'money': 170}, '닫은 팝업': 1, '카드': '임재현 · 고객상담원'}"
     },
     {
       "item": "콘솔 에러 0건",
