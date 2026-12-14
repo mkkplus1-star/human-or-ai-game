@@ -45,6 +45,8 @@ with sync_playwright() as p:
         mode: (typeof AD_CONFIG !== 'undefined' && AD_CONFIG.mode) || null,
         adTop: vis('ad-top'), adBottom: vis('ad-bottom'),
         rewardMentalHidden: (() => { const e = document.getElementById('reward-mental'); return e ? getComputedStyle(e).display === 'none' : null; })(),
+        rewardMoneyHidden: (() => { const e = document.getElementById('reward-money'); return e ? getComputedStyle(e).display === 'none' : null; })(),
+        limited: (typeof AdBridge !== 'undefined' && AdBridge.isLimited) ? AdBridge.isLimited() : null,
         noteShown: vis('onestore-ad-note'),
         badge: (document.getElementById('reward-badge') || {}).innerText || '',
         adsenseStrings: (document.documentElement.innerHTML.match(/adsbygoogle|googlesyndication|daumcdn/g) || []).length,
@@ -57,11 +59,38 @@ with sync_playwright() as p:
     rec("광고 모드 onestore", info["mode"] == "onestore", info["mode"])
     rec("상단 배너 자리 숨김", info["adTop"] is False, info["adTop"])
     rec("하단 배너 자리 숨김", info["adBottom"] is False, info["adBottom"])
-    rec("지면 발급 전 보상 버튼 숨김", info["rewardMentalHidden"] is True, info["rewardMentalHidden"])
-    rec("지면 대기 안내 문구 표시", info["noteShown"] is True, info["noteShown"])
+    rec("지면 ID 3종 주입", info["placements"] == {"mental": "xCVMV-338L-4MGR-2WR3", "money": "xCVMV-338L-4MGR-2WR3", "interstitial": "xGJYD-EY2R-9GSH-AT2E"}, info["placements"])
+    rec("지면 제한 해제(markLimited 미적용)", info["limited"] is False, info["limited"])
+    rec("보상 버튼 2종 노출(지면 반영)", info["rewardMentalHidden"] is False and info["rewardMoneyHidden"] is False,
+        {"mental": info["rewardMentalHidden"], "money": info["rewardMoneyHidden"]})
+    rec("지면 대기 안내 미표시", info["noteShown"] is False, info["noteShown"])
+    rec("배지 문구 = 원스토어 리워드 광고", "리워드 광고" in (info["badge"] or ""), info["badge"])
     rec("외부 광고 문자열 0건", info["adsenseStrings"] == 0, info["adsenseStrings"])
     rec("PWA 배선 제거", info["manifest"] is False, info["manifest"])
     rec("canonical = /onestore/", info["canonical"].endswith("/onestore/"), info["canonical"])
+
+    # SSV 없이 동작하는지 — 가짜 브리지로 보상 흐름만 검사(앱 웹뷰 밖에서는 실제 SDK가 응답하지 않음)
+    flow = pg.evaluate("""(async () => {
+      const real = window.__ONESTORE_ADS__;
+      const mk = (shown) => ({
+        placements: real.placements,
+        isSupported: () => true,
+        showRewarded: async () => ({ status: shown, reason: shown === 'rewarded' ? '' : 'user_canceled' }),
+        showInterstitial: async () => ({ status: 'shown' }),
+        getRewardStatus: async () => ({ status: 'received' })
+      });
+      const out = {};
+      try {
+        window.__ONESTORE_ADS__ = mk('rewarded');
+        out.rewarded = await AdBridge.showRewarded('mental');
+        window.__ONESTORE_ADS__ = mk('dismissed');
+        out.dismissed = await AdBridge.showRewarded('money');
+        window.__ONESTORE_ADS__ = real;
+      } catch (e) { out.error = String(e); }
+      return out;
+    })()""")
+    rec("가짜 브리지: 시청 완료 → 보상 지급(ok)", (flow.get("rewarded") or {}).get("ok") is True, flow.get("rewarded"))
+    rec("가짜 브리지: 중도 이탈 → 보상 거부", (flow.get("dismissed") or {}).get("ok") is False, flow.get("dismissed"))
 
     # 게임 진입·판정
     pg.evaluate("closeModal()")
@@ -92,5 +121,5 @@ with sync_playwright() as p:
 ok = sum(1 for r in rows if r["ok"])
 print("\n결과: %d / %d 통과" % (ok, len(rows)))
 open("/workspace/work/human-or-ai-game/onestore/evidence/check-build.json", "w", encoding="utf-8").write(
-    json.dumps({"url": URL, "info": info, "results": rows}, ensure_ascii=False, indent=2))
+    json.dumps({"url": URL, "info": info, "flow": flow, "results": rows}, ensure_ascii=False, indent=2))
 sys.exit(0 if ok == len(rows) else 1)

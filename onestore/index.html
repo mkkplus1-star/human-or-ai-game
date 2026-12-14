@@ -4198,7 +4198,7 @@ function updateRewardCard() {
   const claims = adClaims();
   const busy = card.dataset.busy === '1';
   const badge = document.getElementById('reward-badge');
-  if (badge) badge.innerText = busy ? '광고 확인 중' : (adConfigured() ? '광고 연결됨' : '광고 자리(승인 전)');
+  if (badge) badge.innerText = busy ? '광고 확인 중' : ((AD_CONFIG.mode === 'onestore') ? (AdBridge.isLimited() ? '원스토어 · 광고 준비 중' : '원스토어 · 리워드 광고') : (adConfigured() ? '광고 연결됨' : '광고 자리(승인 전)'));
   const mBtn = document.getElementById('reward-mental');
   const cBtn = document.getElementById('reward-money');
   if (mBtn) {
@@ -4269,7 +4269,8 @@ async function claimReward(type) {
 
 const soundBtnInit = document.getElementById('btn-sound');
 if (soundBtnInit) soundBtnInit.innerText = soundEnabled ? "🔊 사운드 ON" : "🔇 사운드 OFF";
-AdBridge.init();
+if (document.readyState === 'complete') { AdBridge.init(); }
+else { window.addEventListener('load', function () { AdBridge.init(); }); }
 const existingSave = parseSavedState();
 if (existingSave) {
   state = existingSave;

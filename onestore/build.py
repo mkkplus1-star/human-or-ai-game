@@ -281,6 +281,26 @@ html = must_replace(
     "ad-note",
 )
 
+# 7-b) 보상 카드 배지: 지면 ID가 반영된 원스토어 빌드에서는 '광고 자리(승인 전)' 대신 리워드 광고 상태를 표시
+html = must_replace(
+    html,
+    "  if (badge) badge.innerText = busy ? '광고 확인 중' : (adConfigured() ? '광고 연결됨' : '광고 자리(승인 전)');",
+    "  if (badge) badge.innerText = busy ? '광고 확인 중' : ((AD_CONFIG.mode === 'onestore') ? (AdBridge.isLimited() ? '원스토어 · 광고 준비 중' : '원스토어 · 리워드 광고') : (adConfigured() ? '광고 연결됨' : '광고 자리(승인 전)'));",
+    "reward-badge",
+)
+
+# 7-c) AdBridge.init() 은 브리지 모듈이 실행된 뒤(load)에 돌린다.
+#      인라인 스크립트 끝에서 바로 돌리면 아직 window.__ONESTORE_ADS__ 가 없어
+#      '지면 준비 중' 제한이 걸린 채로 남는다(다른 두 게임은 window.onload 에서 init).
+html = must_replace(
+    html,
+    "AdBridge.init();\nconst existingSave = parseSavedState();",
+    "if (document.readyState === 'complete') { AdBridge.init(); }\n"
+    "else { window.addEventListener('load', function () { AdBridge.init(); }); }\n"
+    "const existingSave = parseSavedState();",
+    "AdBridge.init",
+)
+
 # 8) claimReward 가드
 html = must_replace(
     html,

@@ -6,12 +6,13 @@
 //   발급 전에는 비워 둔다 — 값이 없으면 게임이 캠페인 후원 버튼을 숨기고 광고를 요청하지 않는다.
 import { createSDK } from "https://h5sdk.onestore.net/lib/v1.2.0/onestore-h5-sdk.min.js";
 
-// 지면 ID — 발급되면 이 값만 채운다. (예: { exp: "....", stamina: "....", money: "...." })
+// 지면 ID — ONEconsole > 앱 수익화 > 인앱 광고 에서 발급된 상용 ID (2026-12-14 발급분).
+// 리워드 지면 1개를 멘탈 회복·야간 수당 2버튼이 공용으로 쓴다(시청 1회 = 노출 1회).
+// 이 게임의 보상 키는 mental·money 2종이라 exp·stamina 자리를 두지 않는다.
 const PLACEMENTS = {
-  exp: "",
-  stamina: "",
-  money: "",
-  interstitial: ""
+  mental: "xCVMV-338L-4MGR-2WR3",
+  money: "xCVMV-338L-4MGR-2WR3",
+  interstitial: "xGJYD-EY2R-9GSH-AT2E"
 };
 
 const sdk = createSDK();

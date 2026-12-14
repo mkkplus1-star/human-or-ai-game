@@ -1,23 +1,34 @@
 {
-  "url": "https://mkkplus1-star.github.io/human-or-ai-game/onestore/",
+  "url": "http://127.0.0.1:8775/onestore/",
   "info": {
     "buildFlag": true,
     "bridge": true,
     "placements": {
-      "exp": "",
-      "stamina": "",
-      "money": "",
-      "interstitial": ""
+      "mental": "xCVMV-338L-4MGR-2WR3",
+      "money": "xCVMV-338L-4MGR-2WR3",
+      "interstitial": "xGJYD-EY2R-9GSH-AT2E"
     },
     "mode": "onestore",
     "adTop": false,
     "adBottom": false,
-    "rewardMentalHidden": true,
-    "noteShown": true,
-    "badge": "광고 자리(승인 전)",
+    "rewardMentalHidden": false,
+    "rewardMoneyHidden": false,
+    "limited": false,
+    "noteShown": false,
+    "badge": "원스토어 · 리워드 광고",
     "adsenseStrings": 0,
     "manifest": false,
     "canonical": "https://mkkplus1-star.github.io/human-or-ai-game/onestore/"
+  },
+  "flow": {
+    "rewarded": {
+      "ok": true,
+      "reason": "rewarded"
+    },
+    "dismissed": {
+      "ok": false,
+      "reason": "dismissed"
+    }
   },
   "results": [
     {
@@ -46,14 +57,36 @@
       "detail": false
     },
     {
-      "name": "지면 발급 전 보상 버튼 숨김",
+      "name": "지면 ID 3종 주입",
       "ok": true,
-      "detail": true
+      "detail": {
+        "mental": "xCVMV-338L-4MGR-2WR3",
+        "money": "xCVMV-338L-4MGR-2WR3",
+        "interstitial": "xGJYD-EY2R-9GSH-AT2E"
+      }
     },
     {
-      "name": "지면 대기 안내 문구 표시",
+      "name": "지면 제한 해제(markLimited 미적용)",
       "ok": true,
-      "detail": true
+      "detail": false
+    },
+    {
+      "name": "보상 버튼 2종 노출(지면 반영)",
+      "ok": true,
+      "detail": {
+        "mental": false,
+        "money": false
+      }
+    },
+    {
+      "name": "지면 대기 안내 미표시",
+      "ok": true,
+      "detail": false
+    },
+    {
+      "name": "배지 문구 = 원스토어 리워드 광고",
+      "ok": true,
+      "detail": "원스토어 · 리워드 광고"
     },
     {
       "name": "외부 광고 문자열 0건",
@@ -71,9 +104,25 @@
       "detail": "https://mkkplus1-star.github.io/human-or-ai-game/onestore/"
     },
     {
+      "name": "가짜 브리지: 시청 완료 → 보상 지급(ok)",
+      "ok": true,
+      "detail": {
+        "ok": true,
+        "reason": "rewarded"
+      }
+    },
+    {
+      "name": "가짜 브리지: 중도 이탈 → 보상 거부",
+      "ok": true,
+      "detail": {
+        "ok": false,
+        "reason": "dismissed"
+      }
+    },
+    {
       "name": "게임 카드 렌더",
       "ok": true,
-      "detail": "FILE #CASE-1002 / 문지호 · 농부"
+      "detail": "FILE #CASE-1011 / 백승철 · 목수"
     },
     {
       "name": "판정 1회 동작(다음 사건)",
