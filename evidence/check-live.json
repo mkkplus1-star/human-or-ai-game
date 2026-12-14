@@ -14,12 +14,12 @@
     {
       "name": "첫 사건 카드 렌더",
       "ok": true,
-      "detail": "FILE #CASE-157"
+      "detail": "FILE #CASE-1005"
     },
     {
       "name": "딥 스캔 결과 표시",
       "ok": true,
-      "detail": "[딥 스캔] 생체 스트레스 반응 확인."
+      "detail": "[딥 스캔] 생체 조직 반응 정상. 긴장으로 인한 교감신경 항진 상태."
     },
     {
       "name": "정답 판정 → 승진 포인트 증가·다음 사건",
@@ -29,7 +29,7 @@
     {
       "name": "오답 판정 → 페널티(멘탈 또는 예산 감소)",
       "ok": true,
-      "detail": "{'전': {'trust': 15, 'index': 1, 'mental': 100, 'money': 145}, '후': {'mental': 100, 'money': 115}}"
+      "detail": "{'전': {'trust': 15, 'index': 1, 'mental': 100, 'money': 145}, '후': {'mental': 85, 'money': 115}}"
     },
     {
       "name": "보상형(멘탈) 즉시 지급 +15%",
@@ -89,12 +89,12 @@
     {
       "name": "이어하기 정상 복원",
       "ok": true,
-      "detail": "{'mental': 80, 'idx': 2, 'id': 'FILE #CASE-102'}"
+      "detail": "{'mental': 80, 'idx': 2, 'id': 'FILE #CASE-1009'}"
     },
     {
       "name": "localStorage 차단 환경에서도 실행",
       "ok": true,
-      "detail": "FILE #CASE-1007"
+      "detail": "FILE #CASE-042"
     },
     {
       "name": "localStorage 차단 시 콘솔/예외 없음",
