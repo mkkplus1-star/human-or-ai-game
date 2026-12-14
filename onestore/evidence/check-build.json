@@ -1,5 +1,5 @@
 {
-  "url": "http://127.0.0.1:8765/onestore/index.html",
+  "url": "https://mkkplus1-star.github.io/human-or-ai-game/onestore/",
   "info": {
     "buildFlag": true,
     "bridge": true,
@@ -73,7 +73,7 @@
     {
       "name": "게임 카드 렌더",
       "ok": true,
-      "detail": "FILE #CASE-144 / 신민서 · 꽃집 직원"
+      "detail": "FILE #CASE-160 / 김지후 · 요리사"
     },
     {
       "name": "판정 1회 동작(다음 사건)",

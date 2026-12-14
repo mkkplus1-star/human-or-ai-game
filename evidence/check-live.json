@@ -1,5 +1,5 @@
 {
-  "url": "http://127.0.0.1:8765/index.html",
+  "url": "https://mkkplus1-star.github.io/human-or-ai-game/",
   "results": [
     {
       "name": "첫 방문에 이어하기 모달이 뜨지 않음",
@@ -14,12 +14,12 @@
     {
       "name": "첫 사건 카드 렌더",
       "ok": true,
-      "detail": "FILE #CASE-1005"
+      "detail": "FILE #CASE-149"
     },
     {
       "name": "딥 스캔 결과 표시",
       "ok": true,
-      "detail": "[딥 스캔] 생체 조직 반응 정상. 긴장으로 인한 교감신경 항진 상태."
+      "detail": "[딥 스캔] 고내구 프레임과 산업용 연산 코어가 결합된 개체."
     },
     {
       "name": "정답 판정 → 승진 포인트 증가·다음 사건",
@@ -89,12 +89,12 @@
     {
       "name": "이어하기 정상 복원",
       "ok": true,
-      "detail": "{'mental': 80, 'idx': 2, 'id': 'FILE #CASE-141'}"
+      "detail": "{'mental': 80, 'idx': 2, 'id': 'FILE #CASE-083'}"
     },
     {
       "name": "localStorage 차단 환경에서도 실행",
       "ok": true,
-      "detail": "FILE #CASE-157"
+      "detail": "FILE #CASE-1002"
     },
     {
       "name": "localStorage 차단 시 콘솔/예외 없음",
