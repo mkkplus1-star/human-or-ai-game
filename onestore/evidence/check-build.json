@@ -1,5 +1,5 @@
 {
-  "url": "http://127.0.0.1:8775/onestore/",
+  "url": "http://127.0.0.1:8779/onestore/",
   "info": {
     "buildFlag": true,
     "bridge": true,
@@ -122,7 +122,7 @@
     {
       "name": "게임 카드 렌더",
       "ok": true,
-      "detail": "FILE #CASE-1011 / 백승철 · 목수"
+      "detail": "FILE #CASE-146 / 류승현 · 백화점 안내원"
     },
     {
       "name": "판정 1회 동작(다음 사건)",

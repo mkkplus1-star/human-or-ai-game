@@ -93,6 +93,16 @@ with sync_playwright() as p:
     rec("가짜 브리지: 중도 이탈 → 보상 거부", (flow.get("dismissed") or {}).get("ok") is False, flow.get("dismissed"))
 
     # 게임 진입·판정
+    pg.evaluate("""() => {
+        for (let i = 0; i < 12; i++) {
+            const el = document.getElementById('story-modal') || document.getElementById('story-popup-overlay');
+            if (!el) break;
+            const btn = [...el.querySelectorAll('button')].find(b => /closeStoryPopup/.test(b.getAttribute('onclick') || ''));
+            if (!btn) break;
+            btn.click();
+        }
+    }""")
+    pg.wait_for_timeout(300)
     pg.evaluate("closeModal()")
     pg.wait_for_timeout(400)
     card = pg.evaluate("document.getElementById('card-id').innerText + ' / ' + document.getElementById('card-name').innerText")
