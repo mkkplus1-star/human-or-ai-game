@@ -25,7 +25,7 @@
       "ok": true,
       "reason": "rewarded"
     },
-    "ms": 12,
+    "ms": 10,
     "dismissed": {
       "ok": false,
       "reason": "dismissed"
@@ -33,29 +33,32 @@
   },
   "interstitial": {
     "phase": {
-      "case9": false,
-      "case15": false,
+      "case14": false,
+      "case20": false,
       "case60": false,
       "beforeAny": 0,
-      "case10": true,
-      "after10": 1,
+      "case15": true,
+      "after15": 1,
       "first": {
         "placementId": "xGJYD-EY2R-9GSH-AT2E",
-        "tag": "case10"
+        "tag": "case15"
       },
       "cooldown": false,
       "afterCooldown": 1,
-      "case20": true,
+      "beforeGap": false,
+      "case30": true,
       "afterElapsed": 2,
+      "thirdOk": true,
+      "afterThird": 3,
       "capped": false,
-      "afterCap": 2,
+      "afterCap": 3,
       "noPlacement": false,
       "unsupported": false,
       "failRequested": true,
       "throwRequested": false,
       "webMode": false,
       "afterDecide": {
-        "index": 10,
+        "index": 15,
         "modalOpen": true,
         "queued": 1,
         "calls": 0
@@ -65,12 +68,12 @@
         "calls": 1,
         "last": {
           "placementId": "xGJYD-EY2R-9GSH-AT2E",
-          "tag": "case10"
+          "tag": "case15"
         },
-        "card": "FILE #CASE-071"
+        "card": "FILE #CASE-1008"
       }
     },
-    "calls": 5
+    "calls": 6
   },
   "results": [
     {
@@ -158,7 +161,7 @@
       "ok": true,
       "detail": {
         "reason": "rewarded",
-        "ms": 12
+        "ms": 10
       }
     },
     {
@@ -172,7 +175,7 @@
     {
       "name": "게임 카드 렌더",
       "ok": true,
-      "detail": "FILE #CASE-1007 / 탁현우 · 미용사"
+      "detail": "FILE #CASE-154 / 윤도윤 · 창고 관리원"
     },
     {
       "name": "판정 1회 동작(다음 사건)",
@@ -189,20 +192,20 @@
       }
     },
     {
-      "name": "전면: 10건 미만·비단위 미호출",
+      "name": "전면: 15건 미만·비단위·45건 초과 미호출",
       "ok": true,
       "detail": {
-        "case9": false,
-        "case15": false,
+        "case14": false,
+        "case20": false,
         "case60": false,
         "calls": 0
       }
     },
     {
-      "name": "전면: 10건째 1회 호출",
+      "name": "전면: 15건째 1회 호출",
       "ok": true,
       "detail": {
-        "case10": true,
+        "case15": true,
         "n": 1
       }
     },
@@ -211,25 +214,31 @@
       "ok": true,
       "detail": {
         "placementId": "xGJYD-EY2R-9GSH-AT2E",
-        "tag": "case10"
+        "tag": "case15"
       }
     },
     {
-      "name": "전면: 90초 쿨다운 차단",
+      "name": "전면: 180초 쿨다운 차단",
       "ok": true,
-      "detail": 1
+      "detail": {
+        "cooldown": false,
+        "beforeGap": false,
+        "n": 1
+      }
     },
     {
-      "name": "전면: 쿨다운 경과 후 20건째 노출",
+      "name": "전면: 쿨다운 경과 후 30건째 노출",
       "ok": true,
       "detail": 2
     },
     {
-      "name": "전면: 하루 4회 상한",
+      "name": "전면: 하루 3회 상한(3번째 허용·4번째 차단)",
       "ok": true,
       "detail": {
+        "thirdOk": true,
+        "n3": 3,
         "capped": false,
-        "n": 2
+        "n4": 3
       }
     },
     {
@@ -259,23 +268,23 @@
       "name": "전면: 판정 팝업 떠 있는 동안 미노출",
       "ok": true,
       "detail": {
-        "index": 10,
+        "index": 15,
         "modalOpen": true,
         "queued": 1,
         "calls": 0
       }
     },
     {
-      "name": "전면: 팝업 닫으면 10건째 1회 노출",
+      "name": "전면: 팝업 닫으면 15건째 1회 노출",
       "ok": true,
       "detail": {
         "modalOpen": false,
         "calls": 1,
         "last": {
           "placementId": "xGJYD-EY2R-9GSH-AT2E",
-          "tag": "case10"
+          "tag": "case15"
         },
-        "card": "FILE #CASE-071"
+        "card": "FILE #CASE-1008"
       }
     },
     {
