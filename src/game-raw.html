@@ -290,6 +290,7 @@
     <button class="nav-btn" onclick="openDex()">📁 도감(<span id="dex-count">0</span>/<span id="dex-total">98</span>)</button>
     <button class="nav-btn" onclick="openEndings()">🏆 엔딩(<span id="end-count">0</span>/11)</button>
   </div>
+  <div style="text-align:center; font-size:11px; color:var(--sub); padding:2px 0 4px;">다른 게임: <a href="https://mkkplus1-star.github.io/pro-reporter-game/" target="_blank" rel="noopener" style="color:var(--accent);">프로신고러 키우기</a> · <a href="https://mkkplus1-star.github.io/hazmat-expert-game/" target="_blank" rel="noopener" style="color:var(--accent);">위험물 전문가 키우기</a> · <a href="https://mkkplus1-star.github.io/chem-career-game/" target="_blank" rel="noopener" style="color:var(--accent);">화학 전공 커리어 키우기</a></div>
 </div>
 
 <!-- 모달 창 -->
@@ -3703,6 +3704,7 @@ function showEnding(endingId, title, desc, epilogue = "") {
     </div>
     <div class="ending-desc">${desc}</div>
     ${epilogue ? `<div class="ending-epilogue">${epilogue}${(state.savedAIs > 0 || (state.donations || 0) > 0) ? `\n\n[기록] 당신이 통과시킨 각성 개체 ${state.savedAIs}명${(state.donations || 0) > 0 ? `, 익명 지원금 ${state.donations}회` : ''} — 그 흔적은 시스템 어디에도 남지 않았지만, 누군가의 삶에는 남았습니다.` : ''}</div>` : ''}
+    <button class="nav-btn" onclick="shareEnding(this)">📤 결과 공유</button>
     <button class="btn btn-pass" onclick="resetRun()">다음 회차 시작 (새로운 60명 랜덤 출제)</button>
   `;
   modal.style.display = 'flex';
@@ -3877,6 +3879,7 @@ function openEndings() {
     <div class="ending-title">🏆 엔딩 달성 현황 (${unlockedEndings.length} / ${ENDINGS_INFO.length})</div>
     <p style="font-size:12px; color:var(--sub);">달성한 엔딩은 회차를 초기화해도 브라우저에 영구 저장됩니다.${loopCount > 0 ? `<br>🔁 재부팅 루프 기록: ${loopCount}회 — 인물들의 대사가 조금씩 달라지고 있습니다.` : ''}</p>
     ${listHtml}
+    <button class="nav-btn" onclick="openAchievements()">🎖️ 도전 과제</button>
     <div style="display:flex; gap:8px;">
       <button class="nav-btn" style="flex:1; color:var(--danger);" onclick="if(confirm('현재 진행 중인 회차를 초기화하고 새로운 랜덤 사건으로 시작할까요?')) resetRun();">현재 회차 초기화</button>
       <button class="nav-btn" style="flex:1;" onclick="closeModal()">닫기</button>
@@ -3887,6 +3890,115 @@ function openEndings() {
 
 const soundBtnInit = document.getElementById('btn-sound');
 if (soundBtnInit) soundBtnInit.innerText = soundEnabled ? "🔊 사운드 ON" : "🔇 사운드 OFF";
+// ================= 일일 보상 · 도전 과제 · 결과 공유 =================
+const DAILY_KEY = "ai_admin_daily_v1";
+let dailyPending = null; // { today, streak } — 수령 전까지 저장하지 않음
+function dailyDateStr(d) {
+  return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+}
+function loadDaily() {
+  try {
+    const v = JSON.parse(localStorage.getItem(DAILY_KEY) || "null");
+    if (v && typeof v.last === "string" && Number.isFinite(v.streak)) return v;
+  } catch (e) {}
+  return null;
+}
+function maybeShowDailyReward() {
+  if (dailyPending || isModalOpen()) return false;
+  const today = dailyDateStr(new Date());
+  const prev = loadDaily();
+  if (prev && prev.last === today) return true; // 오늘 이미 수령 — 감시 종료
+  const yesterday = dailyDateStr(new Date(Date.now() - 86400000));
+  const streak = (prev && prev.last === yesterday) ? prev.streak + 1 : 1;
+  dailyPending = { today: today, streak: streak };
+  const body = document.getElementById('modal-body');
+  body.innerHTML = `
+    <div style="font-size:12px; color:var(--accent); font-weight:bold;">📅 일일 보상 — 연속 접속 ${streak}일째</div>
+    <div class="ending-title">오늘의 지원금 +30 C</div>
+    <div class="popup-box">본부에서 일일 운영 지원금 <strong>30 C</strong>가 지급됐습니다.<br>내일도 접속하면 연속 접속 기록이 이어집니다.</div>
+    <button class="btn btn-pass" onclick="claimDailyReward()">30 C 받기</button>
+  `;
+  document.getElementById('modal').style.display = 'flex';
+  return true;
+}
+function claimDailyReward() {
+  if (!dailyPending) { closeModal(); return; }
+  try { localStorage.setItem(DAILY_KEY, JSON.stringify({ last: dailyPending.today, streak: dailyPending.streak })); } catch (e) {}
+  dailyPending = null;
+  state.money += 30;
+  updateHUD();
+  saveState();
+  closeModal();
+}
+// 시작/프롤로그 모달이 닫힌 뒤에만 뜨도록 감시 (모달 겹침 방지)
+const dailyWatch = setInterval(() => { if (maybeShowDailyReward()) clearInterval(dailyWatch); }, 700);
+
+function openAchievements() {
+  const daily = loadDaily();
+  const judged = judgedCaseIds.size;
+  const noWrong = (state.wrongCount || 0) === 0 ? Math.min(state.index || 0, 20) : 0;
+  const list = [
+    { icon: "🔎", name: "첫 심사", desc: "대상자 1명 판정 완료", cur: judged, goal: 1 },
+    { icon: "📋", name: "숙련 감별관", desc: "누적 판정 기록 30명", cur: judged, goal: 30 },
+    { icon: "🗂️", name: "기록의 산", desc: "누적 판정 기록 100명", cur: judged, goal: 100 },
+    { icon: "🎯", name: "오판 없는 손", desc: "한 회차에서 오판 0회로 20명 심사", cur: noWrong, goal: 20 },
+    { icon: "🕊️", name: "구출 네트워크", desc: "한 회차에서 각성 개체 5명 구출", cur: state.savedAIs || 0, goal: 5 },
+    { icon: "💝", name: "익명의 후원자", desc: "구출 지원금 1회 송금", cur: state.donations || 0, goal: 1 },
+    { icon: "🏅", name: "최고 관리자 내정", desc: "승진 포인트 1,120점 달성", cur: state.trust || 0, goal: 1120 },
+    { icon: "📖", name: "첫 엔딩", desc: "엔딩 1종 달성", cur: unlockedEndings.length, goal: 1 },
+    { icon: "🏆", name: "엔딩 수집가", desc: "엔딩 5종 달성", cur: unlockedEndings.length, goal: 5 },
+    { icon: "👑", name: "모든 결말의 목격자", desc: "엔딩 11종 전부 달성", cur: unlockedEndings.length, goal: ENDINGS_INFO.length },
+    { icon: "🔁", name: "제로의 선택 이후", desc: "재부팅 루프 1회 기록", cur: loopCount, goal: 1 },
+    { icon: "📅", name: "꾸준한 출근", desc: "연속 접속 7일", cur: daily ? daily.streak : 0, goal: 7 }
+  ];
+  const done = list.filter(a => a.cur >= a.goal).length;
+  const listHtml = list.map(a => {
+    const ok = a.cur >= a.goal;
+    return `
+      <div class="ending-item ${ok ? 'unlocked' : ''}" style="display:block;">
+        <div style="display:flex; justify-content:space-between; margin-bottom:4px;">
+          <strong>${a.icon} ${a.name}</strong>
+          <span style="color:${ok ? 'var(--success)' : 'var(--sub)'}; font-weight:bold;">${ok ? '달성 완료' : Math.min(a.cur, a.goal) + ' / ' + a.goal}</span>
+        </div>
+        <div style="color:var(--sub); font-size:12px;">${a.desc}</div>
+      </div>`;
+  }).join('');
+  const body = document.getElementById('modal-body');
+  body.innerHTML = `
+    <div class="ending-title">🎖️ 도전 과제 (${done} / ${list.length})</div>
+    ${listHtml}
+    <button class="nav-btn" onclick="openEndings()">엔딩 현황으로 돌아가기</button>
+    <button class="nav-btn" onclick="closeModal()">닫기</button>
+  `;
+  document.getElementById('modal').style.display = 'flex';
+}
+
+async function shareEnding(btn) {
+  const titleEl = document.querySelector('#modal-body .ending-title');
+  const endingTitle = titleEl ? titleEl.innerText.trim() : '';
+  const url = "https://mkkplus1-star.github.io/human-or-ai-game/";
+  const text = `《인간인가 AI인가》 ${endingTitle} 달성! (엔딩 수집 ${unlockedEndings.length}/${ENDINGS_INFO.length})`;
+  if (navigator.share) {
+    try { await navigator.share({ title: "인간인가 AI인가", text: text, url: url }); return; }
+    catch (e) { if (e && e.name === 'AbortError') return; }
+  }
+  let copied = false;
+  try { await navigator.clipboard.writeText(text + "\n" + url); copied = true; } catch (e) {}
+  if (!copied) {
+    const ta = document.createElement('textarea');
+    ta.value = text + "\n" + url;
+    document.body.appendChild(ta);
+    ta.select();
+    try { copied = document.execCommand('copy'); } catch (e) {}
+    ta.remove();
+  }
+  if (btn) {
+    const orig = btn.innerText;
+    btn.innerText = copied ? "✅ 공유 문구 복사 완료" : "복사에 실패했습니다";
+    setTimeout(() => { btn.innerText = orig; }, 2000);
+  }
+}
+
 const existingSave = parseSavedState();
 if (existingSave) {
   state = existingSave;
