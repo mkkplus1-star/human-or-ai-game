@@ -25,10 +25,52 @@
       "ok": true,
       "reason": "rewarded"
     },
+    "ms": 12,
     "dismissed": {
       "ok": false,
       "reason": "dismissed"
     }
+  },
+  "interstitial": {
+    "phase": {
+      "case9": false,
+      "case15": false,
+      "case60": false,
+      "beforeAny": 0,
+      "case10": true,
+      "after10": 1,
+      "first": {
+        "placementId": "xGJYD-EY2R-9GSH-AT2E",
+        "tag": "case10"
+      },
+      "cooldown": false,
+      "afterCooldown": 1,
+      "case20": true,
+      "afterElapsed": 2,
+      "capped": false,
+      "afterCap": 2,
+      "noPlacement": false,
+      "unsupported": false,
+      "failRequested": true,
+      "throwRequested": false,
+      "webMode": false,
+      "afterDecide": {
+        "index": 10,
+        "modalOpen": true,
+        "queued": 1,
+        "calls": 0
+      },
+      "afterClose": {
+        "modalOpen": false,
+        "calls": 1,
+        "last": {
+          "placementId": "xGJYD-EY2R-9GSH-AT2E",
+          "tag": "case10"
+        },
+        "card": "FILE #CASE-071"
+      }
+    },
+    "calls": 5
   },
   "results": [
     {
@@ -112,6 +154,14 @@
       }
     },
     {
+      "name": "가짜 브리지: SSV 없이 지연 없이 지급(<3s)",
+      "ok": true,
+      "detail": {
+        "reason": "rewarded",
+        "ms": 12
+      }
+    },
+    {
       "name": "가짜 브리지: 중도 이탈 → 보상 거부",
       "ok": true,
       "detail": {
@@ -122,7 +172,7 @@
     {
       "name": "게임 카드 렌더",
       "ok": true,
-      "detail": "FILE #CASE-159 / 진선호 · 주차 관리원"
+      "detail": "FILE #CASE-1007 / 탁현우 · 미용사"
     },
     {
       "name": "판정 1회 동작(다음 사건)",
@@ -136,6 +186,96 @@
           "i": 1,
           "t": 15
         }
+      }
+    },
+    {
+      "name": "전면: 10건 미만·비단위 미호출",
+      "ok": true,
+      "detail": {
+        "case9": false,
+        "case15": false,
+        "case60": false,
+        "calls": 0
+      }
+    },
+    {
+      "name": "전면: 10건째 1회 호출",
+      "ok": true,
+      "detail": {
+        "case10": true,
+        "n": 1
+      }
+    },
+    {
+      "name": "전면: 지면 ID = xGJYD-EY2R-9GSH-AT2E",
+      "ok": true,
+      "detail": {
+        "placementId": "xGJYD-EY2R-9GSH-AT2E",
+        "tag": "case10"
+      }
+    },
+    {
+      "name": "전면: 90초 쿨다운 차단",
+      "ok": true,
+      "detail": 1
+    },
+    {
+      "name": "전면: 쿨다운 경과 후 20건째 노출",
+      "ok": true,
+      "detail": 2
+    },
+    {
+      "name": "전면: 하루 4회 상한",
+      "ok": true,
+      "detail": {
+        "capped": false,
+        "n": 2
+      }
+    },
+    {
+      "name": "전면: 지면 ID 없으면 요청 안 함",
+      "ok": true,
+      "detail": false
+    },
+    {
+      "name": "전면: SDK 미지원이면 요청 안 함",
+      "ok": true,
+      "detail": false
+    },
+    {
+      "name": "전면: SDK 거부·예외에도 진행",
+      "ok": true,
+      "detail": {
+        "reject": true,
+        "throw": false
+      }
+    },
+    {
+      "name": "전면: 웹 모드 미노출",
+      "ok": true,
+      "detail": false
+    },
+    {
+      "name": "전면: 판정 팝업 떠 있는 동안 미노출",
+      "ok": true,
+      "detail": {
+        "index": 10,
+        "modalOpen": true,
+        "queued": 1,
+        "calls": 0
+      }
+    },
+    {
+      "name": "전면: 팝업 닫으면 10건째 1회 노출",
+      "ok": true,
+      "detail": {
+        "modalOpen": false,
+        "calls": 1,
+        "last": {
+          "placementId": "xGJYD-EY2R-9GSH-AT2E",
+          "tag": "case10"
+        },
+        "card": "FILE #CASE-071"
       }
     },
     {
