@@ -106,6 +106,80 @@ ONESTORE_ADS = '''  // ---------- 원스토어 H5 Game SDK (리워드) ---------
   }
   function isLimited() { return adsLimited; }
 
+  // ---------- 원스토어 전면(인터스티셜) 광고 — 노출 타이밍 가드 ----------
+  // 노출 시점은 게임 흐름이 정한다(심사 10·20·30·40·50건째). 아래 가드가 한 번 더 막는다.
+  //   · 원스토어 빌드 + 전면 지면 ID가 있을 때만 — 웹판은 요청 자체를 하지 않는다
+  //   · 초반 보호: 9건까지는 부르지 않는다(10건 단위부터)
+  //   · 90초 쿨다운 · 로컬 날짜 기준 하루 4회 상한
+  //   · SDK 미지원/에러/타임아웃은 게임 진행에 영향이 없다(비차단)
+  const INT_GATE = { minJudged: 10, step: 10, maxJudged: 50, minGapMs: 90000, dailyCap: 4, key: 'humanOrAiInt.v1' };
+  const intMem = { last: 0, date: '', count: 0 };   // localStorage가 막힌 웹뷰에서 쓰는 세션 기억
+
+  function intLoad() {
+    let raw = null, usable = false;
+    try { raw = localStorage.getItem(INT_GATE.key); usable = true; } catch (e) { usable = false; }
+    let st = null;
+    if (usable && raw) { try { st = JSON.parse(raw); } catch (e) { st = null; } }
+    if (!usable) st = intMem;   // localStorage 자체가 막힌 웹뷰에서만 세션 기억을 쓴다
+    if (!st || typeof st !== 'object') st = { last: 0, date: '', count: 0 };
+    return {
+      last: Number(st.last) || 0,
+      date: typeof st.date === 'string' ? st.date : '',
+      count: Number(st.count) || 0
+    };
+  }
+  function intSave(st) {
+    intMem.last = st.last; intMem.date = st.date; intMem.count = st.count;
+    try { localStorage.setItem(INT_GATE.key, JSON.stringify(st)); } catch (e) {}
+  }
+  function intDayKey() {
+    const d = new Date();
+    return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate();
+  }
+
+  function interstitialCan() {
+    try {
+      if (!isOnestore()) return false;                                    // 원스토어 빌드에서만
+      const b = window.__ONESTORE_ADS__;
+      if (!b || typeof b.showInterstitial !== 'function') return false;     // SDK 미탑재
+      if (b.isSupported && !b.isSupported('interstitial')) return false;    // 미지원 → 조용히 넘어간다
+      if (!onestorePlacement('interstitial')) return false;                // 지면 ID 없으면 요청하지 않는다
+      const st = intLoad();
+      if (st.date !== intDayKey()) st.count = 0;                           // 로컬 날짜가 바뀌면 일일 상한 초기화
+      if (st.count >= INT_GATE.dailyCap) return false;
+      if (Date.now() - st.last < INT_GATE.minGapMs) return false;          // 쿨다운
+      return true;
+    } catch (e) { return false; }
+  }
+
+  function interstitialShow(tag) {
+    try {
+      if (!interstitialCan()) return false;
+      const st = intLoad();
+      const today = intDayKey();
+      if (st.date !== today) st.count = 0;
+      st.date = today;
+      st.last = Date.now();
+      st.count += 1;
+      intSave(st);   // 요청 전에 기록 — 응답이 없어도 쿨다운·상한이 지켜진다
+      const b = window.__ONESTORE_ADS__;
+      const p = b.showInterstitial({ placementId: onestorePlacement('interstitial'), tag: tag || 'turn' });
+      if (p && typeof p.catch === 'function') p.catch(function () {});      // 실패·타임아웃은 게임에 전달하지 않는다
+      gtagEvent('ad_impression', { reward_type: 'interstitial', env: 'onestore' });
+      return true;
+    } catch (e) { return false; }   // 광고가 안 떠도 다음 사건은 그대로 진행
+  }
+
+  // 심사 10건 단위(10·20·30·40·50건째)에만 요청한다. 팝업 닫힘 시점은 flushPendingInterstitial이 정한다.
+  function interstitialOnMilestone(judged) {
+    try {
+      const n = Math.floor(Number(judged));
+      if (!isFinite(n) || n < INT_GATE.minJudged || n > INT_GATE.maxJudged) return false;
+      if (n % INT_GATE.step !== 0) return false;
+      return interstitialShow('case' + n);
+    } catch (e) { return false; }
+  }
+
 '''
 
 INIT_OLD = """  function init() {
@@ -251,7 +325,55 @@ html = must_replace(
 html = must_replace(html, INIT_OLD, INIT_NEW, "init")
 html = must_replace(html, SHOW_OLD, SHOW_NEW, "showRewarded")
 html = must_replace(html, "  return { init, showRewarded };",
-                    "  return { init, showRewarded, isLimited, markLimited, isOnestore };", "return")
+                    "  return { init, showRewarded, isLimited, markLimited, isOnestore,\n"
+                    "           interstitialCan, interstitialShow, interstitialOnMilestone };", "return")
+
+# 5-b) 전면광고 대기열 — 판정 팝업이 모두 닫힌 뒤에 한 번만 띄운다.
+QUEUE_BLOCK = '''
+// ---------- 원스토어 전면(인터스티셜) 광고 — 심사 10건 단위 노출 ----------
+// 판정 직후에는 승진·지침·오판·폐기 반응·뉴스 팝업이 겹치므로, 팝업이 모두 닫힌
+// 뒤(closeModal 마지막 호출)에 한 번만 요청한다. 팝업이 남아 있으면 기다린다.
+var pendingMilestoneAd = null;
+function queueMilestoneInterstitial(judged) {
+  var n = Math.floor(Number(judged));
+  if (!Number.isFinite(n) || n < 10 || n > 50 || n % 10 !== 0) return;
+  try { saveState(); } catch (e) {}   // 전면광고가 화면을 덮기 전에 진행 상황을 먼저 저장한다
+  pendingMilestoneAd = 'case' + n;
+}
+function flushPendingInterstitial() {
+  if (!pendingMilestoneAd) return;
+  if (isModalOpen() || modalQueue.length) return;
+  var tag = pendingMilestoneAd;
+  pendingMilestoneAd = null;
+  try { if (AdBridge && AdBridge.interstitialShow) AdBridge.interstitialShow(tag); } catch (e) {}
+}
+'''
+html = must_replace(html, "let modalQueue = [];\n", "let modalQueue = [];\n" + QUEUE_BLOCK, "modalQueue")
+
+CLOSE_OLD = """function closeModal() {
+  document.getElementById('modal').style.display = 'none';
+  const next = modalQueue.shift();
+  if (next) next();
+}"""
+CLOSE_NEW = """function closeModal() {
+  document.getElementById('modal').style.display = 'none';
+  const next = modalQueue.shift();
+  if (next) next();
+  flushPendingInterstitial();   // 원스토어 전면광고: 남은 팝업이 없으면 여기서 노출한다
+}"""
+html = must_replace(html, CLOSE_OLD, CLOSE_NEW, "closeModal")
+
+DECIDE_OLD = """  renderCard();
+}
+
+function triggerFinalEnding(choice) {"""
+DECIDE_NEW = """  renderCard();
+  queueMilestoneInterstitial(state.index);   // 원스토어 전면광고: 10·20·30·40·50건째
+  flushPendingInterstitial();
+}
+
+function triggerFinalEnding(choice) {"""
+html = must_replace(html, DECIDE_OLD, DECIDE_NEW, "decide 끝")
 
 # 6) 외부 광고 로더 본문 제거
 for name, note in EXTERNAL_AD_FUNCS.items():
@@ -355,6 +477,9 @@ checks = [
     ("보상 수신 확인", "getRewardStatus" in html),
     ("배너 자리 숨김", "function hideAllAdAreas()" in html),
     ("보상 버튼 숨김 클래스", "sponsor-ad-btn reward-btn" in html),
+    ("전면광고 가드", "function interstitialOnMilestone(judged)" in html and "INT_GATE" in html),
+    ("전면광고 대기열(팝업 뒤)", "function flushPendingInterstitial()" in html and "flushPendingInterstitial();" in html),
+    ("전면광고 호출 지점(10건 단위)", "queueMilestoneInterstitial(state.index)" in html),
     ("안내 문구", "onestore-ad-note" in html),
     ("애드센스 제거", "adsbygoogle" not in html and "pagead2.googlesyndication" not in html),
     ("광고 호스트 문자열 0", "googlesyndication" not in html and "daumcdn" not in html),

@@ -118,6 +118,121 @@ with sync_playwright() as p:
     rec("게임 카드 렌더", "FILE #" in card, card)
     rec("판정 1회 동작(다음 사건)", after["i"] == before["i"] + 1, {"before": before, "after": after})
 
+    # ---------- 원스토어 전면(인터스티셜) 광고 노출 타이밍 ----------
+    # 가짜 브리지(호출 기록)로 10건 단위·초반 보호·90초 쿨다운·일 4회 상한·팝업 뒤 노출·실패 무영향을 확인한다.
+    ad = pg.evaluate("""(() => {
+      const real = window.__ONESTORE_ADS__;
+      const KEY = 'humanOrAiInt.v1';
+      const calls = [];
+      const today = (() => { const d = new Date(); return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); })();
+      const setSt = (o) => { try { localStorage.setItem(KEY, JSON.stringify(o)); } catch (e) {} };
+      const clearSt = () => { try { localStorage.removeItem(KEY); } catch (e) {} };
+      const mk = (opt) => {
+        opt = opt || {};
+        return {
+          placements: Object.assign({}, real.placements, opt.placements || {}),
+          isSupported: () => opt.supported === false ? false : true,
+          showRewarded: async () => ({ status: 'rewarded' }),
+          getRewardStatus: async () => ({ status: 'received' }),
+          showInterstitial: (o) => {
+            calls.push(o);
+            if (opt.fail) return Promise.reject(new Error('sdk fail'));
+            if (opt.throw) throw new Error('sdk throw');
+            return Promise.resolve({ status: 'shown' });
+          }
+        };
+      };
+      const out = { phase: {} };
+      try {
+        // A) 게이트: 10건 단위만 · 10건 미만·50건 초과는 호출 안 함
+        window.__ONESTORE_ADS__ = mk();
+        clearSt();
+        out.phase.case9 = AdBridge.interstitialOnMilestone(9);
+        out.phase.case15 = AdBridge.interstitialOnMilestone(15);
+        out.phase.case60 = AdBridge.interstitialOnMilestone(60);
+        out.phase.beforeAny = calls.length;
+        out.phase.case10 = AdBridge.interstitialOnMilestone(10);
+        out.phase.after10 = calls.length;
+        out.phase.first = calls[0] ? { placementId: calls[0].placementId, tag: calls[0].tag } : null;
+        // B) 90초 쿨다운 → 91초 경과 시 노출
+        out.phase.cooldown = AdBridge.interstitialOnMilestone(20);
+        out.phase.afterCooldown = calls.length;
+        setSt({ date: today, count: 1, last: Date.now() - 91000 });
+        out.phase.case20 = AdBridge.interstitialOnMilestone(20);
+        out.phase.afterElapsed = calls.length;
+        // C) 하루 4회 상한
+        setSt({ date: today, count: 4, last: Date.now() - 200000 });
+        out.phase.capped = AdBridge.interstitialShow('capped');
+        out.phase.afterCap = calls.length;
+        // D) 전면 지면 ID 없음 / SDK 미지원 → 요청 안 함
+        clearSt();
+        window.__ONESTORE_ADS__ = mk({ placements: { interstitial: '' } });
+        out.phase.noPlacement = AdBridge.interstitialShow('noplace');
+        window.__ONESTORE_ADS__ = mk({ supported: false });
+        out.phase.unsupported = AdBridge.interstitialShow('unsupported');
+        // E) SDK 거부·예외 — 요청해도 진행은 그대로
+        clearSt();
+        window.__ONESTORE_ADS__ = mk({ fail: true });
+        out.phase.failRequested = AdBridge.interstitialOnMilestone(30);
+        clearSt();
+        window.__ONESTORE_ADS__ = mk({ throw: true });
+        out.phase.throwRequested = AdBridge.interstitialOnMilestone(40);
+        // F) 웹 모드에서는 요청 안 함
+        clearSt();
+        window.__ONESTORE_ADS__ = mk();
+        const mode = AD_CONFIG.mode;
+        AD_CONFIG.mode = 'web';
+        out.phase.webMode = AdBridge.interstitialShow('web');
+        AD_CONFIG.mode = mode;
+        // G) 배선: 10건째 판정 → 팝업 떠 있는 동안은 0회, 팝업을 닫으면 1회
+        clearSt();
+        modalQueue = [];
+        state.index = 9;
+        state.mental = 100;
+        state.money = 500;
+        state.gameEnded = false;
+        const before = calls.length;
+        decide('scrap');   // 폐기 반응 팝업이 함께 뜨는 경로
+        out.phase.afterDecide = {
+          index: state.index,
+          modalOpen: isModalOpen(),
+          queued: modalQueue.length,
+          calls: calls.length - before
+        };
+        for (let i = 0; i < 10 && isModalOpen(); i++) closeModal();
+        for (let i = 0; i < 10 && modalQueue.length; i++) closeModal();
+        out.phase.afterClose = {
+          modalOpen: isModalOpen(),
+          calls: calls.length - before,
+          last: calls[calls.length - 1] || null,
+          card: ((document.getElementById('card-id') || {}).innerText || '')
+        };
+      } catch (e) { out.error = String(e); }
+      window.__ONESTORE_ADS__ = real;
+      out.calls = calls.length;
+      return out;
+    })()""")
+    ph = (ad or {}).get("phase", {}) or {}
+    rec("전면: 10건 미만·비단위 미호출", ph.get("beforeAny") == 0 and ph.get("case9") is False
+        and ph.get("case15") is False and ph.get("case60") is False,
+        {"case9": ph.get("case9"), "case15": ph.get("case15"), "case60": ph.get("case60"), "calls": ph.get("beforeAny")})
+    rec("전면: 10건째 1회 호출", ph.get("case10") is True and ph.get("after10") == 1,
+        {"case10": ph.get("case10"), "n": ph.get("after10")})
+    rec("전면: 지면 ID = xGJYD-EY2R-9GSH-AT2E", (ph.get("first") or {}).get("placementId") == "xGJYD-EY2R-9GSH-AT2E", ph.get("first"))
+    rec("전면: 90초 쿨다운 차단", ph.get("cooldown") is False and ph.get("afterCooldown") == 1, ph.get("afterCooldown"))
+    rec("전면: 쿨다운 경과 후 20건째 노출", ph.get("case20") is True and ph.get("afterElapsed") == 2, ph.get("afterElapsed"))
+    rec("전면: 하루 4회 상한", ph.get("capped") is False and ph.get("afterCap") == 2,
+        {"capped": ph.get("capped"), "n": ph.get("afterCap")})
+    rec("전면: 지면 ID 없으면 요청 안 함", ph.get("noPlacement") is False, ph.get("noPlacement"))
+    rec("전면: SDK 미지원이면 요청 안 함", ph.get("unsupported") is False, ph.get("unsupported"))
+    rec("전면: SDK 거부·예외에도 진행", ph.get("failRequested") is True and ph.get("throwRequested") is False,
+        {"reject": ph.get("failRequested"), "throw": ph.get("throwRequested")})
+    rec("전면: 웹 모드 미노출", ph.get("webMode") is False, ph.get("webMode"))
+    ad_ = ph.get("afterDecide") or {}
+    ac = ph.get("afterClose") or {}
+    rec("전면: 판정 팝업 떠 있는 동안 미노출", ad_.get("index") == 10 and ad_.get("modalOpen") is True and ad_.get("calls") == 0, ad_)
+    rec("전면: 팝업 닫으면 10건째 1회 노출", ac.get("calls") == 1 and (ac.get("last") or {}).get("tag") == "case10", ac)
+
     # 광고 호스트 요청 확인 (원스토어 SDK는 앱 웹뷰 밖에서 Platform Not Supported)
     bad_hosts = sorted(h for h in hosts if "doubleclick" in h or "googlesyndication" in h or "adservice" in h)
     rec("외부 광고 요청 0건", len(bad_hosts) == 0, bad_hosts)
@@ -131,5 +246,5 @@ with sync_playwright() as p:
 ok = sum(1 for r in rows if r["ok"])
 print("\n결과: %d / %d 통과" % (ok, len(rows)))
 open("/workspace/work/human-or-ai-game/onestore/evidence/check-build.json", "w", encoding="utf-8").write(
-    json.dumps({"url": URL, "info": info, "flow": flow, "results": rows}, ensure_ascii=False, indent=2))
+    json.dumps({"url": URL, "info": info, "flow": flow, "interstitial": ad, "results": rows}, ensure_ascii=False, indent=2))
 sys.exit(0 if ok == len(rows) else 1)
