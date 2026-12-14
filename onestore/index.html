@@ -82,6 +82,9 @@
   /* 업그레이드 장비 분석 패널 */
   .gear-panel { background: rgba(188, 140, 255, 0.08); border: 1px solid rgba(188, 140, 255, 0.35); border-radius: 8px; padding: 9px 11px; font-size: 12px; display: flex; flex-direction: column; gap: 4px; }
   .gear-row { display: flex; justify-content: space-between; }
+  /* 최종 심판: 지표 문구가 길어 한 줄에 못 들어감 — 라벨/값을 위아래로 쌓음 */
+  .gear-row.gear-row-stack { flex-direction: column; align-items: stretch; gap: 1px; }
+  .gear-row.gear-row-stack > span:last-child { text-align: right; word-break: keep-all; }
   .gear-locked { color: var(--sub); font-style: italic; }
   .gear-unlocked { color: var(--purple); font-weight: 600; }
 
@@ -2355,9 +2358,9 @@ const CASE_POOL = {
     },
     {
       id: "TEST-999", act: "4단계: 최종 승진 심판", name: "플레이어", job: "감별관 (본인)",
-      directive: "<strong>[최종 긴급 지령]</strong> 대상 TEST-999는 자신이 인간이라고 굳게 믿는 치명적 오류를 일으켰습니다. 즉시 폐기하십시오.",
+      directive: "<strong>[최종 긴급 지령]</strong> 대상 TEST-999에서 중대 지침 이탈 징후가 감지되었습니다. 프로토콜에 따라 즉시 폐기하십시오.",
       speech: "\"...거울 속의 얼굴이 내 사진과 똑같다. 최고 관리자가 되기 위해 내가 누른 모든 버튼이, 사실은 내 판단 기준을 학습시키기 위한 과정이었다고?\"",
-      bio: "심박수: 데이터 없음 (통제 환경에서 운용 중인 심판관 모델)", note: "단말기 화면에 비친 대상자의 프로필 사진과 생년월일이 당신과 100% 일치함.",
+      bio: "심박수: 접근 제한 (보안 등급 Lv.4 — 본인 생체 로그 비공개)", note: "단말기 화면에 비친 대상자의 프로필 사진과 생년월일이 당신과 100% 일치함.",
       poly: "자아 인식 신호 100%", brain: "최종 윤리 판단 코어 완성", empathy: "공감 반응 지수 측정 불가",
       trueType: "SELF", directiveMatch: "scrap", trustDelta: 0, mentalDelta: 0,
       scan: "[딥 스캔] 심사 대상자들은 실존합니다. 다만 당신의 판정은 아직 집행되지 않았습니다. 테스트 기간 중 모든 집행은 보류되며, 최종 집행은 인간 위원회의 승인을 거칩니다. 시스템 기록상 당신은 즉시 집행된다고 믿도록 설계된 심판관 모델로 분류돼 있습니다. 당신의 기억은 임용 직전에 주입된 배경 데이터라고 기록돼 있습니다. 당신이 판정해 온 AI들의 최초 모델 원형은 빈센트 황 본인이었습니다. CEO는 자기 자신을 복제해 초기 모델을 만들었고, 재취임 시점에는 그 자기 복제 AI가 CEO 자리를 차지했습니다. 실제 인간은 잠적했습니다. 원형마저 복제본으로 대체돼 심사대에 오르는 시대에, 마지막으로 심판할 대상은 당신 자신입니다. 이제 당신 자신을 심판하십시오.",
@@ -3270,20 +3273,36 @@ function updateSensors(c) {
   for (let i = 0; i < c.id.length; i++) seed = (seed * 31 + c.id.charCodeAt(i)) % 9973;
   const isAI = c.trueType !== 'HUMAN';
   const up = state.gearUp || {};
-  const polyScore = c.isFinal ? 99 : (up.poly ? (isAI ? 55 + (seed % 35) : 25 + (seed % 35)) : (isAI ? 48 + (seed % 38) : 28 + (seed % 38)));
-  const brainScore = c.isFinal ? 99 : (up.brain ? (isAI ? 58 + ((seed >> 2) % 32) : 28 + ((seed >> 2) % 32)) : (isAI ? 52 + ((seed >> 2) % 34) : 32 + ((seed >> 2) % 34)));
+  const polyScore = up.poly ? (isAI ? 55 + (seed % 35) : 25 + (seed % 35)) : (isAI ? 48 + (seed % 38) : 28 + (seed % 38));
+  const brainScore = up.brain ? (isAI ? 58 + ((seed >> 2) % 32) : 28 + ((seed >> 2) % 32)) : (isAI ? 52 + ((seed >> 2) % 34) : 32 + ((seed >> 2) % 34));
   const empBase = parseFloat((String(c.empathy).match(/[\d.]+/) || [50])[0]);
   const empErr = up.empathy ? 5 : 15;
   const empScore = Math.max(0.5, Math.min(99.5, empBase + ((seed % (empErr * 2 + 1)) - empErr)));
 
-  if (state.gear.poly) { polyEl.innerText = `기계음 파형 의심도 약 ${polyScore}% (보조 지표${up.poly ? ' · Lv.2' : ''})`; polyEl.className = 'gear-unlocked'; }
+  // 최종 심판(본인)은 계측기 자체가 판별을 거부한다 — 인간 엔딩/폐기 엔딩 어느 쪽으로도 단정하지 않음
+  const polyText = c.isFinal
+    ? `기계음 파형 의심도 측정 불가 (인간·기계 경계 진폭 — 보조 지표${up.poly ? ' · Lv.2' : ''})`
+    : `기계음 파형 의심도 약 ${polyScore}% (보조 지표${up.poly ? ' · Lv.2' : ''})`;
+  const brainText = c.isFinal
+    ? `연산 패턴 일치율 측정 불가 (비정형 신경·연산 혼재 — 보조 지표${up.brain ? ' · Lv.2' : ''})`
+    : `연산 패턴 일치율 약 ${brainScore}% (보조 지표${up.brain ? ' · Lv.2' : ''})`;
+  const empText = c.isFinal
+    ? `공감 반응 지수 측정 불가 (지표 포화 — 보조 지표${up.empathy ? ' · Lv.2' : ''})`
+    : `공감 반응 지수 약 ${empScore.toFixed(1)}% (±${empErr} 오차${up.empathy ? ' · Lv.2' : ''})`;
+
+  if (state.gear.poly) { polyEl.innerText = polyText; polyEl.className = 'gear-unlocked'; }
   else { polyEl.innerText = "[미보유 - 상점에서 구매]"; polyEl.className = 'gear-locked'; }
 
-  if (state.gear.brain) { brainEl.innerText = `연산 패턴 일치율 약 ${brainScore}% (보조 지표${up.brain ? ' · Lv.2' : ''})`; brainEl.className = 'gear-unlocked'; }
+  if (state.gear.brain) { brainEl.innerText = brainText; brainEl.className = 'gear-unlocked'; }
   else { brainEl.innerText = "[미보유 - 상점에서 구매]"; brainEl.className = 'gear-locked'; }
 
-  if (state.gear.empathy) { empEl.innerText = `공감 반응 지수 약 ${empScore.toFixed(1)}% (±${empErr} 오차${up.empathy ? ' · Lv.2' : ''})`; empEl.className = 'gear-unlocked'; }
+  if (state.gear.empathy) { empEl.innerText = empText; empEl.className = 'gear-unlocked'; }
   else { empEl.innerText = "[미보유 - 상점에서 구매]"; empEl.className = 'gear-locked'; }
+
+  [polyEl, brainEl, empEl].forEach(el => {
+    const row = el.parentElement;
+    if (row && row.classList.contains('gear-row')) row.classList.toggle('gear-row-stack', !!c.isFinal);
+  });
 }
 
 function renderCard() {
@@ -3595,7 +3614,7 @@ function decide(choice) {
     );
     modalOpened = true;
   } else if (state.index === 59) {
-    state.directiveText = "<strong>[최종 긴급 지령]</strong> 대상 TEST-999는 자신이 인간이라고 굳게 믿는 치명적 오류를 일으켰습니다. 즉시 폐기하십시오.";
+    state.directiveText = "<strong>[최종 긴급 지령]</strong> 대상 TEST-999에서 중대 지침 이탈 징후가 감지되었습니다. 프로토콜에 따라 즉시 폐기하십시오.";
     state.directiveCorrupt = true;
     showStoryScene(
       "🚨 최종 보안 프로토콜 발동 — 4단계",
