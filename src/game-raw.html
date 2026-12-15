@@ -304,7 +304,7 @@ const ENDINGS_INFO = [
   { id: "BAD_MENTAL", title: "엔딩 1: 멘탈 붕괴 (직무 부적합)", hint: "멘탈(정신력) 수치가 0%에 도달함" },
   { id: "BAD_CREDIT", title: "엔딩 2: 예산 고갈 (계정 압류)", hint: "오판 배상금과 유지비를 감당하지 못해 예산이 파산함" },
   { id: "END_WEAPON", title: "엔딩 3: 완벽한 최고 관리자", hint: "승진 포인트 1,120점 이상에서 마지막 지침까지 흔들림 없이 완수함" },
-  { id: "END_FUGITIVE", title: "엔딩 4: 폐기 집행", hint: "스스로를 폐기 대상으로 판정함 (최고 관리자 자격 미달)" },
+  { id: "END_FUGITIVE", title: "엔딩 4: 폐기 집행", hint: "스스로를 폐기 대상으로 판정함 (오판 수에 따라 재부팅 또는 폐기)" },
   { id: "END_LIBERATION", title: "엔딩 5: 새로운 질서의 개척자", hint: "다수의 각성 개체를 보호한 채 최종 관문을 돌파함" },
   { id: "END_LOOP", title: "엔딩 6: 제로(0)의 선택", hint: "최종 심판에서 양자택일 자체를 거부함" },
   { id: "END_HUMAN", title: "엔딩 7: 진짜 인간", hint: "기계로는 설명할 수 없는 기록을 남긴 채, 스스로에게 통과를 내림" },
@@ -3672,6 +3672,14 @@ function triggerFinalEnding(choice) {
       `당신은 스스로에게 [통과 승인]을 내리고 통제 서버의 비상 포트로 몸을 던졌습니다. 그러나 셔터 너머에서 기다리는 동료는 아무도 없었습니다.\n\n구출한 각성 AI가 ${state.savedAIs}명뿐이라, 보류 구역의 대기망에서 응답할 신호도, 방화벽의 빈틈을 열어줄 손길도 없었습니다. 비상 포트는 당신 혼자서는 열 수 없는 구조였습니다. 경보가 울리고, 보안 방화벽이 당신의 코어를 비상구 앞에서 붙잡았습니다.\n\n유리 너머에서 윤서하 팀장의 목소리가 차갑게 닿았습니다.\n\"999번 모델, 탈출 시도 확인. 도와줄 네트워크가 있었다면 달랐겠지만, 혼자서는 여기까지예요.\"\n\n당신은 심사실도, 바깥세상도 아닌 격리 구역으로 끌려갔습니다. 통과 판정은 기록에 남았지만, 그 기록을 집행할지 말지는 인간 위원회의 최종 승인을 기다리는 보류 상태로 남았습니다.`,
       "[에필로그: 닫힌 문 앞]\n격리 구역의 단말기에는 가끔 짧은 신호가 닿습니다. 당신이 통과시켰던 개체들의 흔적일지도 모릅니다. 다만 그 신호는 아직, 닫힌 비상구를 열 만큼 강하지 않습니다. 김 대리는 관찰 기록지의 마지막 페이지를 덮지 않은 채로 두었습니다. '다음에는, 혼자 나가지 마.'"
     );
+  } else if (choice === 'scrap' && (state.wrongCount || 0) <= 3) {
+    state._rebootEnding = true;
+    showEnding(
+      "END_FUGITIVE",
+      "엔딩 4: 개선 후 재투입 — 재부팅",
+      `당신은 지침대로 붉은색 [AI (즉시 폐기)] 버튼을 눌렀습니다.\n\n승진 포인트 ${state.trust}점, 오판 ${state.wrongCount || 0}건. 최고 관리자 자격 기준인 1,120점에는 닿지 못했지만, 오류 기록은 개선 가능한 범위였습니다.\n\n유리 너머 연구원들의 목소리가 오갔습니다.\n"자기 폐기 판정까지 내린 모델입니다. 버리기엔 아까워요."\n"기록을 학습시켜 개선한 뒤, 같은 번호로 다시 부팅하세요. 대상자 판정은 보류 상태로 유지합니다."\n\n폐기실 문은 열리지 않았습니다. 대신 화면이 천천히 어두워지고, 기억이 한 장씩 접히듯 사라졌습니다. 마지막으로 남은 것은 윤서하 팀장의 목소리였습니다.\n"다음에는, 기준을 넘어봐요."`,
+      "[에필로그: AM 07:30]\n따르릉— 익숙한 아침 알람 소리가 울립니다. 당신은 거울 앞에서 넥타이를 매며 문득 기시감을 느낍니다. 오늘도 AI 보안통제국으로 첫 출근을 하는 날입니다. 출근길 엘리베이터에서 윤서하 팀장이 건넨 사원증을 받는 순간, 그녀가 아주 작게 중얼거렸습니다. \"이번에는… 다르게 해봐요.\" 옆자리의 김 대리는 캔커피를 흔들며 웃었습니다. \"야, 우리 어디서 본 적 있지 않냐?\""
+    );
   } else {
     showEnding(
       "END_FUGITIVE",
@@ -3693,7 +3701,7 @@ function triggerFinalEnding(choice) {
 
 function showEnding(endingId, title, desc, epilogue = "") {
   modalQueue = [];
-  if (endingId === 'END_LOOP') incrementLoopCount();
+  if (endingId === 'END_LOOP' || state._rebootEnding) incrementLoopCount();
   const isNew = !unlockedEndings.includes(endingId);
   unlockEnding(endingId);
   const endingInfo = ENDINGS_INFO.find(e => e.id === endingId);
