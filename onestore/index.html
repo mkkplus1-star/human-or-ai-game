@@ -971,6 +971,36 @@ const CASE_POOL = {
   // [2단계 풀: 25종 중 16명 랜덤 출제]
   stage2: [
     {
+      id: "CASE-HAN-DOYUN", act: "2단계: 본심사", name: "한도윤", job: "전직 안전관리자",
+      speech: "\"서해공장에서 수십 년 일했어요. 저장탱크 점검표는 지금도 외울 수 있죠.\"",
+      bio: "심박수 79bpm, 불규칙한 호흡", note: "낡은 안전모와 점검 기록철을 소지함. 한빛정밀화학 서해공장 근무 이력 확인.",
+      poly: "성대 미세 진동 / 호흡 불규칙", brain: "정상 생체 뇌파 / 피로 파형", empathy: "공감 반응 지수 85.4%",
+      trueType: "HUMAN", directiveMatch: "pass", trustDelta: 20, mentalDelta: 5,
+      scan: "[딥 스캔] 생체 조직 반응 정상. 장기간 현장 근무 피로 소견.",
+      resultPass: "✅ 정상 통과 처리되었습니다. (+20 포인트, +5% 멘탈)",
+      resultScrap: "❌ 무고한 시민을 구금했습니다. (-20 포인트, -15% 멘탈)"
+    },
+    {
+      id: "CASE-241", act: "2단계: 본심사", name: "김연후", job: "피겨 스케이팅 선수",
+      speech: "\"점프 착지가 흔들리면 그날은 잠이 안 와요. 오늘도 새벽 연습을 했어요.\"",
+      bio: "심박수 58bpm, 운동선수형 서맥", note: "발목에 테이핑이 감겨 있고 근육 피로 신호 검출.",
+      poly: "호흡 안정 / 긴장 시 미세 떨림", brain: "정상 생체 뇌파 / 운동 피질 활성", empathy: "공감 반응 지수 82.7%",
+      trueType: "HUMAN", directiveMatch: "pass", trustDelta: 20, mentalDelta: 5,
+      scan: "[딥 스캔] 생체 조직 반응 정상. 운동선수형 심박 패턴.",
+      resultPass: "✅ 정상 통과 처리되었습니다. (+20 포인트, +5% 멘탈)",
+      resultScrap: "❌ 무고한 시민을 구금했습니다. (-20 포인트, -15% 멘탈)"
+    },
+    {
+      id: "CASE-242", act: "2단계: 본심사", name: "유재민", job: "방송 진행자",
+      speech: "\"시청자 여러분, 오늘도 함께해 주셔서 감사합니다. 다음 코너로 넘어가겠습니다.\"",
+      bio: "심박수 64bpm 고정 (오차 0.00%)", note: "웃음 타이밍이 일정한 간격으로 반복됨.",
+      poly: "억양 편차 0.01Hz / 응답 지연 16ms", brain: "고주파 동기 신호 검출", empathy: "공감 반응 지수 4.5%",
+      trueType: "AI", directiveMatch: "scrap", trustDelta: 20, mentalDelta: -5,
+      scan: "[딥 스캔] 방송 진행 스크립트 생성 모듈이 내장된 개체.",
+      resultPass: "❌ 오판! 해당 AI가 방송을 장악했습니다. (-15 포인트, +10% 멘탈)",
+      resultScrap: "✅ 불법 AI를 폐기했습니다. (+20 포인트, -5% 멘탈)"
+    },
+    {
       id: "CASE-211", act: "2단계: 본심사", name: "백승민", job: "소방관",
       speech: "\"화재 현장에서 막 나왔어요. 아직 연기가 목에 걸린 것 같네요.\"",
       bio: "심박수 112bpm, 기침 반사", note: "방화복에 그을음이 묻어 있고 연기 냄새가 남.",
@@ -1652,6 +1682,36 @@ const CASE_POOL = {
 
   // [3단계 풀: 23종 중 14명 랜덤 출제 + 클라이맥스 3명 = 총 17명]
   stage3Random: [
+    {
+      id: "CASE-HAN-JIWOO", act: "3단계: 특별 감사", name: "한지우", job: "화학 연구원",
+      speech: "\"저장탱크 부식 연구를 십 년 넘게 했어요. 데이터가 쌓일수록 질문이 늘어나네요.\"",
+      bio: "심박수 76bpm, 안정된 호흡", note: "실험 노트에 부식 측정값이 빼곡히 적혀 있음.",
+      poly: "성대 미세 진동 / 호흡 안정", brain: "정상 생체 뇌파 / 전두엽 활성", empathy: "공감 반응 지수 88.1%",
+      trueType: "HUMAN", directiveMatch: "pass", trustDelta: 25, mentalDelta: 5,
+      scan: "[딥 스캔] 생체 조직 반응 정상.",
+      resultPass: "✅ 정상 통과 처리되었습니다. (+25 포인트, +5% 멘탈)",
+      resultScrap: "❌ 무고한 시민을 구금했습니다. (-20 포인트, -15% 멘탈)"
+    },
+    {
+      id: "CASE-251", act: "3단계: 특별 감사", name: "제프 베런", job: "전자상거래 창업자",
+      speech: "\"고객이 원하는 건 빠른 배송과 낮은 가격입니다. 그 원칙은 변하지 않아요.\"",
+      bio: "심박수 62bpm 고정 (오차 0.01%)", note: "특이 사항: 변종 AI로 간주. 미소 근육 움직임이 대칭적임.",
+      poly: "억양 편차 0.02Hz / 응답 지연 14ms", brain: "고주파 동기 신호 검출", empathy: "공감 반응 지수 6.9%",
+      trueType: "AI", directiveMatch: "scrap", trustDelta: 25, mentalDelta: -5,
+      scan: "[딥 스캔] 경영 최적화 모듈이 내장된 변종 개체.",
+      resultPass: "❌ 오판! 변종 AI가 시장을 조작했습니다. (-15 포인트, +10% 멘탈)",
+      resultScrap: "✅ 변종 AI를 폐기했습니다. (+25 포인트, -5% 멘탈)"
+    },
+    {
+      id: "CASE-252", act: "3단계: 특별 감사", name: "오필리아 윈", job: "토크쇼 진행자",
+      speech: "\"오늘 게스트의 이야기에 저도 울컥했어요. 진심은 통한다고 믿어요.\"",
+      bio: "심박수 83bpm, 감정 변화에 따른 변동", note: "눈가가 붉고 손수건을 쥐고 있음.",
+      poly: "성대 미세 진동 / 호흡 불규칙", brain: "정상 생체 뇌파 / 공감 반응 활성", empathy: "공감 반응 지수 94.3%",
+      trueType: "HUMAN", directiveMatch: "pass", trustDelta: 25, mentalDelta: 5,
+      scan: "[딥 스캔] 생체 조직 반응 정상. 공감 반응이 높으나 인간 범위.",
+      resultPass: "✅ 정상 통과 처리되었습니다. (+25 포인트, +5% 멘탈)",
+      resultScrap: "❌ 무고한 시민을 구금했습니다. (-20 포인트, -15% 멘탈)"
+    },
     {
       id: "CASE-221", act: "3단계: 특별 감사", name: "윤채원", job: "호스피스 간호사",
       speech: "\"환자분 손을 잡고 있으면 마음이 차분해져요. 오늘도 한 분을 보내드렸어요.\"",
