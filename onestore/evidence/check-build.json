@@ -6,6 +6,7 @@
     "placements": {
       "mental": "xCVMV-338L-4MGR-2WR3",
       "money": "xCVMV-338L-4MGR-2WR3",
+      "scan": "xCVMV-338L-4MGR-2WR3",
       "interstitial": "xGJYD-EY2R-9GSH-AT2E"
     },
     "mode": "onestore",
@@ -25,7 +26,7 @@
       "ok": true,
       "reason": "rewarded"
     },
-    "ms": 10,
+    "ms": 8,
     "dismissed": {
       "ok": false,
       "reason": "dismissed"
@@ -33,32 +34,33 @@
   },
   "interstitial": {
     "phase": {
-      "case14": false,
-      "case20": false,
-      "case60": false,
-      "beforeAny": 0,
-      "case15": true,
-      "after15": 1,
+      "hits": [
+        40,
+        55
+      ],
+      "total": 2,
+      "earlyCalls": 0,
       "first": {
         "placementId": "xGJYD-EY2R-9GSH-AT2E",
-        "tag": "case15"
+        "tag": "case40"
       },
-      "cooldown": false,
-      "afterCooldown": 1,
+      "case40": true,
+      "nAfter40": 1,
+      "again": false,
       "beforeGap": false,
-      "case30": true,
-      "afterElapsed": 2,
+      "nAfterCooldown": 1,
+      "case55": true,
+      "nAfter55": 2,
       "thirdOk": true,
-      "afterThird": 3,
       "capped": false,
-      "afterCap": 3,
+      "nCap": 1,
       "noPlacement": false,
       "unsupported": false,
       "failRequested": true,
       "throwRequested": false,
       "webMode": false,
       "afterDecide": {
-        "index": 15,
+        "index": 40,
         "modalOpen": true,
         "queued": 1,
         "calls": 0
@@ -68,12 +70,12 @@
         "calls": 1,
         "last": {
           "placementId": "xGJYD-EY2R-9GSH-AT2E",
-          "tag": "case15"
+          "tag": "case40"
         },
-        "card": "FILE #CASE-1008"
+        "card": "FILE #CASE-981"
       }
     },
-    "calls": 6
+    "calls": 8
   },
   "results": [
     {
@@ -102,11 +104,12 @@
       "detail": false
     },
     {
-      "name": "지면 ID 3종 주입",
+      "name": "지면 ID 4종 주입",
       "ok": true,
       "detail": {
         "mental": "xCVMV-338L-4MGR-2WR3",
         "money": "xCVMV-338L-4MGR-2WR3",
+        "scan": "xCVMV-338L-4MGR-2WR3",
         "interstitial": "xGJYD-EY2R-9GSH-AT2E"
       }
     },
@@ -161,7 +164,7 @@
       "ok": true,
       "detail": {
         "reason": "rewarded",
-        "ms": 10
+        "ms": 8
       }
     },
     {
@@ -175,7 +178,7 @@
     {
       "name": "게임 카드 렌더",
       "ok": true,
-      "detail": "FILE #CASE-154 / 윤도윤 · 창고 관리원"
+      "detail": "FILE #CASE-1002 / 문지호 · 농부"
     },
     {
       "name": "판정 1회 동작(다음 사건)",
@@ -192,20 +195,26 @@
       }
     },
     {
-      "name": "전면: 15건 미만·비단위·45건 초과 미호출",
+      "name": "전면: 0~60건 스윗 — 호출은 40·55건째 2회뿐",
       "ok": true,
       "detail": {
-        "case14": false,
-        "case20": false,
-        "case60": false,
-        "calls": 0
+        "hits": [
+          40,
+          55
+        ],
+        "n": 2
       }
     },
     {
-      "name": "전면: 15건째 1회 호출",
+      "name": "전면: 초반·중반(1~39건째) 호출 0회",
+      "ok": true,
+      "detail": 0
+    },
+    {
+      "name": "전면: 40건째 1회 호출",
       "ok": true,
       "detail": {
-        "case15": true,
+        "case40": true,
         "n": 1
       }
     },
@@ -214,31 +223,33 @@
       "ok": true,
       "detail": {
         "placementId": "xGJYD-EY2R-9GSH-AT2E",
-        "tag": "case15"
+        "tag": "case40"
       }
     },
     {
-      "name": "전면: 180초 쿨다운 차단",
+      "name": "전면: 180초 쿨다운 차단(즉시·179초)",
       "ok": true,
       "detail": {
-        "cooldown": false,
+        "again": false,
         "beforeGap": false,
         "n": 1
       }
     },
     {
-      "name": "전면: 쿨다운 경과 후 30건째 노출",
+      "name": "전면: 쿨다운 경과 후 55건째 노출",
       "ok": true,
-      "detail": 2
+      "detail": {
+        "case55": true,
+        "n": 2
+      }
     },
     {
       "name": "전면: 하루 3회 상한(3번째 허용·4번째 차단)",
       "ok": true,
       "detail": {
         "thirdOk": true,
-        "n3": 3,
         "capped": false,
-        "n4": 3
+        "n": 1
       }
     },
     {
@@ -268,23 +279,23 @@
       "name": "전면: 판정 팝업 떠 있는 동안 미노출",
       "ok": true,
       "detail": {
-        "index": 15,
+        "index": 40,
         "modalOpen": true,
         "queued": 1,
         "calls": 0
       }
     },
     {
-      "name": "전면: 팝업 닫으면 15건째 1회 노출",
+      "name": "전면: 팝업 닫으면 40건째 1회 노출",
       "ok": true,
       "detail": {
         "modalOpen": false,
         "calls": 1,
         "last": {
           "placementId": "xGJYD-EY2R-9GSH-AT2E",
-          "tag": "case15"
+          "tag": "case40"
         },
-        "card": "FILE #CASE-1008"
+        "card": "FILE #CASE-981"
       }
     },
     {
