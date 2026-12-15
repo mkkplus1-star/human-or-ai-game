@@ -97,13 +97,14 @@ ONESTORE_ADS = '''  // ---------- 원스토어 H5 Game SDK (리워드) ---------
   }
   function isLimited() { return adsLimited; }
 
-  // ---------- 원스토어 전면(인터스티셜) 광고 — 노출 타이밍 가드 ----------
-  // 노출 시점은 게임 흐름이 정한다(심사 15·30·45건째). 아래 가드가 한 번 더 막는다.
+  // ---------- 원스토어 전면(인터스티셜) 광고 — 후반부 전용 노출 가드 ----------
+  // 2026-12-15 사용자 결정: 전면광고가 길고 닫기 불편해 초반에 뜨면 이탈이 크다 →
+  //   심사 초반·중반에는 절대 띄우지 않고 후반 30% 구간에서만 최대 2회 노출한다.
   //   · 원스토어 빌드 + 전면 지면 ID가 있을 때만 — 웹판은 요청 자체를 하지 않는다
-  //   · 초반 보호: 14건까지는 부르지 않는다(15건 단위부터)
-  //   · 180초(3분) 쿨다운 · 로컬 날짜 기준 하루 3회 상한
+  //   · 마일스톤: 심사 40건째(전체 60건의 67%) · 55건째(92%) — 60건 엔딩 직전은 제외
+  //   · 180초(3분) 쿨다운 · 로컬 날짜 기준 하루 3회 상한 — 안전장치로 유지
   //   · SDK 미지원/에러/타임아웃은 게임 진행에 영향이 없다(비차단)
-  const INT_GATE = { minJudged: 15, step: 15, maxJudged: 45, minGapMs: 180000, dailyCap: 3, key: 'humanOrAiInt.v1' };
+  const INT_GATE = { milestones: [40, 55], minGapMs: 180000, dailyCap: 3, key: 'humanOrAiInt.v1' };
   const intMem = { last: 0, date: '', count: 0 };   // localStorage가 막힌 웹뷰에서 쓰는 세션 기억
 
   function intLoad() {
@@ -161,12 +162,11 @@ ONESTORE_ADS = '''  // ---------- 원스토어 H5 Game SDK (리워드) ---------
     } catch (e) { return false; }   // 광고가 안 떠도 다음 사건은 그대로 진행
   }
 
-  // 심사 15건 단위(15·30·45건째)에만 요청한다. 팝업 닫힘 시점은 flushPendingInterstitial이 정한다.
+  // 심사 후반부 마일스톤(40·55건째)에만 요청한다. 팝업 닫힘 시점은 flushPendingInterstitial이 정한다.
   function interstitialOnMilestone(judged) {
     try {
       const n = Math.floor(Number(judged));
-      if (!isFinite(n) || n < INT_GATE.minJudged || n > INT_GATE.maxJudged) return false;
-      if (n % INT_GATE.step !== 0) return false;
+      if (!isFinite(n) || INT_GATE.milestones.indexOf(n) < 0) return false;
       return interstitialShow('case' + n);
     } catch (e) { return false; }
   }
@@ -317,17 +317,20 @@ html = must_replace(html, INIT_OLD, INIT_NEW, "init")
 html = must_replace(html, SHOW_OLD, SHOW_NEW, "showRewarded")
 html = must_replace(html, "  return { init, showRewarded };",
                     "  return { init, showRewarded, isLimited, markLimited, isOnestore,\n"
-                    "           interstitialCan, interstitialShow, interstitialOnMilestone };", "return")
+                    "           interstitialCan, interstitialShow, interstitialOnMilestone,\n"
+                    "           intMilestones: INT_GATE.milestones };", "return")
 
 # 5-b) 전면광고 대기열 — 판정 팝업이 모두 닫힌 뒤에 한 번만 띄운다.
 QUEUE_BLOCK = '''
-// ---------- 원스토어 전면(인터스티셜) 광고 — 심사 15건 단위 노출 ----------
+// ---------- 원스토어 전면(인터스티셜) 광고 — 심사 후반부 마일스톤 노출 ----------
 // 판정 직후에는 승진·지침·오판·폐기 반응·뉴스 팝업이 겹치므로, 팝업이 모두 닫힌
 // 뒤(closeModal 마지막 호출)에 한 번만 요청한다. 팝업이 남아 있으면 기다린다.
+// 노출 시점은 심사 40건째·55건째 두 번뿐이다(60건 중 후반 30% · 엔딩 직전 제외).
 var pendingMilestoneAd = null;
 function queueMilestoneInterstitial(judged) {
   var n = Math.floor(Number(judged));
-  if (!Number.isFinite(n) || n < 15 || n > 45 || n % 15 !== 0) return;
+  var list = (typeof AdBridge !== 'undefined' && AdBridge && AdBridge.intMilestones) || [];
+  if (!Number.isFinite(n) || list.indexOf(n) < 0) return;   // 후반부 마일스톤(40·55건째)에만
   try { saveState(); } catch (e) {}   // 전면광고가 화면을 덮기 전에 진행 상황을 먼저 저장한다
   pendingMilestoneAd = 'case' + n;
 }
@@ -359,7 +362,7 @@ DECIDE_OLD = """  renderCard();
 
 function triggerFinalEnding(choice) {"""
 DECIDE_NEW = """  renderCard();
-  queueMilestoneInterstitial(state.index);   // 원스토어 전면광고: 15·30·45건째
+  queueMilestoneInterstitial(state.index);   // 원스토어 전면광고: 심사 40·55건째
   flushPendingInterstitial();
 }
 
@@ -405,12 +408,13 @@ html = must_replace(
 # 7-c) AdBridge.init() 은 브리지 모듈이 실행된 뒤(load)에 돌린다.
 #      인라인 스크립트 끝에서 바로 돌리면 아직 window.__ONESTORE_ADS__ 가 없어
 #      '지면 준비 중' 제한이 걸린 채로 남는다(다른 두 게임은 window.onload 에서 init).
+#      (2026-12-15: 웹판에 일일 보상·도전 과제가 들어오면서 init 줄과 저장복 복원 줄이 떨어졌다 —
+#       init 줄만 정확히 잡아 load 뒤로 미룬다.)
 html = must_replace(
     html,
-    "AdBridge.init();\nconst existingSave = parseSavedState();",
-    "if (document.readyState === 'complete') { AdBridge.init(); }\n"
-    "else { window.addEventListener('load', function () { AdBridge.init(); }); }\n"
-    "const existingSave = parseSavedState();",
+    "\nAdBridge.init();\n",
+    "\nif (document.readyState === 'complete') { AdBridge.init(); }\n"
+    "else { window.addEventListener('load', function () { AdBridge.init(); }); }\n",
     "AdBridge.init",
 )
 
@@ -469,8 +473,9 @@ checks = [
     ("배너 자리 숨김", "function hideAllAdAreas()" in html),
     ("보상 버튼 숨김 클래스", "sponsor-ad-btn reward-btn" in html),
     ("전면광고 가드", "function interstitialOnMilestone(judged)" in html and "INT_GATE" in html),
+    ("전면광고 후반부 마일스톤(40·55건째)", "milestones: [40, 55]" in html and "minJudged" not in html),
     ("전면광고 대기열(팝업 뒤)", "function flushPendingInterstitial()" in html and "flushPendingInterstitial();" in html),
-    ("전면광고 호출 지점(15건 단위)", "queueMilestoneInterstitial(state.index)" in html),
+    ("전면광고 호출 지점(후반부 마일스톤)", "queueMilestoneInterstitial(state.index)" in html),
     ("보상 즉시 지급(SSV 폴링 없음)", "getRewardStatus(requestId)" not in html),
     ("안내 문구", "onestore-ad-note" in html),
     ("애드센스 제거", "adsbygoogle" not in html and "pagead2.googlesyndication" not in html),
