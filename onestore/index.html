@@ -3583,9 +3583,9 @@ function renderCard() {
 
   // 보호·관찰 대상 특별 지령 팝업 (케이스당 1회)
   const protectKey = state.index + ':' + c.id;
-  if (/보호 대상|폐기 금지|폐기 보류|관찰 대상/.test(c.note || '') && state._protectPopupKey !== protectKey) {
+  if (/보호 대상|폐기 금지|폐기 보류|관찰 대상|변종 AI로 간주|특별 감사 지침 대상/.test(c.note || '') && state._protectPopupKey !== protectKey) {
     state._protectPopupKey = protectKey;
-    showEventPopup("🛡️ 본부 특별 지령", "보호·관찰 대상 심사", `<strong>${c.name}</strong>은(는) 본부 특별 지령으로 지정된 대상입니다.<br><br>${c.note}<br><br>지령을 확인한 뒤 판정하십시오.`, true);
+    showEventPopup("🛡️ 본부 특별 지령", "특별 지령 대상 심사", `<strong>${c.name}</strong>은(는) 본부 특별 지령으로 지정된 대상입니다.<br><br>${c.note}<br><br>지령을 확인한 뒤 판정하십시오.`, true);
   }
 
   if (c && c.id && c.id.startsWith("REL-") && PERSONAL_STORY_POPUPS[c.id]) {
