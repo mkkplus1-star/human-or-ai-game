@@ -2786,7 +2786,7 @@ function showOpeningPrologue() {
 사원증 뒷면, 일련번호의 마지막 세 자리가 인쇄 불량인지 흐릿하게 번져 있습니다.${loopLine(' 눈을 가늘게 뜨니 \'999\'처럼 보이기도 합니다.', ' 이번에는 또렷하게 읽힙니다. \'999\'. 손톱으로 긁어봐도 지워지지 않습니다.')}
 
 초반 수습 단계에서는 <strong>진술 로그</strong>만 열람 가능합니다.
-<strong>생체 반응 상세</strong>는 처음부터 표시되고, <strong>현장 특이 사항</strong>은 <strong>보안인가 Lv.3(수석 심판관)</strong> (수습·정식 감별관은 Lv.1, 선임 감별관은 Lv.2, 최고 관리자 내정자는 Lv.4)에 도달해야 열람되며, 그전까지는 고가 장비(<strong>현장 광학 스캐너 240 C</strong>)를 구매해야 볼 수 있습니다.
+<strong>생체 반응 상세</strong>는 처음부터 표시되고, <strong>현장 특이 사항</strong>은 <strong>보안인가 Lv.3(수석 심판관)</strong> (수습·정식 감별관은 Lv.1, 선임 감별관은 Lv.2, 최고 관리자 내정자는 Lv.4)에 도달해야 열람되며, 그전까지는 장비(<strong>현장 광학 스캐너 240 C</strong>)를 구매해야 볼 수 있습니다.
 
 진술과 단서를 면밀히 대조하여 인간은 통과시키고, 불법 AI는 폐기 판정을 내리십시오.
 
@@ -3838,7 +3838,7 @@ function openShop() {
       <button class="buy-btn" ${state.gear.empathy || state.money < 200 ? 'disabled' : ''} onclick="buyGear('empathy', 200)">${state.gear.empathy ? '보유중' : '200 C'}</button>
     </div>
     <div class="shop-item" style="border-color: rgba(210, 153, 34, 0.5);">
-      <div><strong>🔭 현장 광학 스캐너 [고가]</strong><br><span style="color:var(--sub)">Lv.3 승진 전이라도 모든 대상자의 <strong>특이 사항</strong> 열람</span></div>
+      <div><strong>🔭 현장 광학 스캐너</strong><br><span style="color:var(--sub)">Lv.3 승진 전이라도 모든 대상자의 <strong>특이 사항</strong> 열람</span></div>
       <button class="buy-btn" style="background:var(--warn);" ${state.gear.noteScanner || state.money < 240 ? 'disabled' : ''} onclick="buyGear('noteScanner', 240)">${state.gear.noteScanner ? '보유중' : '240 C'}</button>
     </div>
     <div style="font-size:13px; font-weight:bold; color:var(--purple); margin-top:6px;">⬆️ 센서 업그레이드 (보유 장비 전용)</div>
