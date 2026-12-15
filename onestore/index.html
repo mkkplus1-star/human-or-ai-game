@@ -3272,6 +3272,13 @@ function checkMentalWarning() {
       `현재 멘탈 수치가 <strong>${state.mental}%</strong>까지 떨어졌습니다!<br><br>이대로 판정을 계속해 멘탈이 <strong>0%</strong>가 되면 <strong>즉시 직무 부적합(게임 오버)</strong> 처리됩니다.<br><br>하단의 <strong>[☕ 상담(-40C)]</strong> 버튼을 눌러 멘탈을 회복하거나, 스트레스 유발 판정을 피하십시오.`
     );
     return true;
+  } else if (state.mental <= 50 && !state.warned50) {
+    state.warned50 = true;
+    showMentalAlertModal(
+      "☕ 심리 상담 권장",
+      `멘탈 수치가 <strong>${state.mental}%</strong>까지 떨어졌습니다.<br><br>하단의 <strong>[☕ 상담(-40C)]</strong> 버튼을 눌러 멘탈을 +50% 회복할 수 있습니다.`
+    );
+    return true;
   } else if (state.mental <= 30 && !state.warned30) {
     state.warned30 = true;
     showMentalAlertModal(
@@ -3280,6 +3287,7 @@ function checkMentalWarning() {
     );
     return true;
   }
+  if (state.mental > 50) state.warned50 = false;
   if (state.mental > 30) state.warned30 = false;
   if (state.mental > 15) state.warned15 = false;
   return false;
@@ -3703,6 +3711,7 @@ function recoverMental() {
   }
   state.money -= 40;
   state.mental = Math.min(100, state.mental + 50);
+  if (state.mental > 50) state.warned50 = false;
   if (state.mental > 30) state.warned30 = false;
   if (state.mental > 15) state.warned15 = false;
   if (state.index >= 35) {
@@ -3876,9 +3885,9 @@ function decide(choice) {
       );
       modalOpened = true;
       if (state.mental <= 30) checkMentalWarning();
-    } else if (!modalOpened) {
+    } else {
       const warned = checkMentalWarning();
-      if (!warned && state.index < 57 && state.index % 4 === 0) {
+      if (!warned && !modalOpened && state.index < 57 && state.index % 4 === 0) {
         triggerRandomEvent();
       }
     }
@@ -4534,7 +4543,8 @@ async function claimReward(type) {
   if (type === 'mental') {
     const before = state.mental;
     state.mental = Math.min(100, state.mental + 15);
-    if (state.mental > 30) state.warned30 = false;
+    if (state.mental > 50) state.warned50 = false;
+  if (state.mental > 30) state.warned30 = false;
     if (state.mental > 15) state.warned15 = false;
     sfxPass();
     spawnFloatText('멘탈 +' + (state.mental - before) + '%', '#3fb950', 0);
