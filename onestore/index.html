@@ -3634,6 +3634,11 @@ function decide(choice) {
   else if (state.trust >= 90) newRankLevel = 1;
 
   let modalOpened = false;
+  // 0. 폐기 판정 시 대상자 반응 팝업을 가장 먼저 표시 (다음 카드/다른 팝업보다 앞)
+  if (choice === 'scrap' && state.mental > 0 && state.money >= 0) {
+    showScrapReactionPopup(c);
+    modalOpened = true;
+  }
   if (newRankLevel > state.rankLevel) {
     state.rankLevel = newRankLevel;
     const rankTitle = getRankName(newRankLevel);
@@ -3708,11 +3713,6 @@ function decide(choice) {
     }
   }
 
-  // 3-1. 폐기 판정 시 대상자 반응 팝업 (엔딩 직행 시에는 생략, 큐로 순서 보장)
-  if (choice === 'scrap' && state.mental > 0 && state.money >= 0) {
-    showScrapReactionPopup(c);
-    modalOpened = true;
-  }
 
   // 4. 유명인 케이스 판정 후 뉴스 속보 팝업 (엔딩 직행 시에는 생략)
   if (c.famous && state.mental > 0 && state.money >= 0) {
