@@ -2480,10 +2480,21 @@ function shuffle(arr) {
   return copy;
 }
 
-// 집행이 보류되는 테스트 구조라, 재부팅 후 같은 대상자가 다시 심사대에 오를 수 있음.
-// 덱은 판정 이력과 무관하게 일반 랜덤으로 구성함.
+// 재부팅 후에는 이전 회차에 판정한 인물을 우선 제외하고 덱을 구성함.
+// 미판정 인물이 부족하면 판정했던 인물로 채움.
 function pickRandom(pool, count) {
-  return shuffle(pool).slice(0, count);
+  let judged = new Set();
+  try {
+    const saved = JSON.parse(localStorage.getItem("ai_admin_judged_cases_v1") || 'null');
+    if (Array.isArray(saved)) judged = new Set(saved);
+    else {
+      const dex = JSON.parse(localStorage.getItem("ai_admin_global_dex_v22") || '[]');
+      if (Array.isArray(dex)) judged = new Set(dex.map(d => d && d.id).filter(Boolean));
+    }
+  } catch (e) {}
+  const fresh = shuffle(pool.filter(c => !judged.has(c.id)));
+  const seen = shuffle(pool.filter(c => judged.has(c.id)));
+  return [...fresh, ...seen].slice(0, count);
 }
 
 // 1회차 60명 덱 생성 (1단계 16명 + 2단계 20명[지인 2명 포함] + 3단계 21명[지인 2명 포함] + 클라이맥스 3명 = 60명)
