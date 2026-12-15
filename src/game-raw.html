@@ -444,6 +444,36 @@ const CASE_POOL = {
   // [1단계 풀: 22종 중 12명 랜덤 출제]
   stage1: [
     {
+      id: "CASE-201", act: "1단계: 수습 심사", name: "문지후", job: "배달 기사",
+      speech: "\"비가 와서 길이 미끄러웠어요. 주문이 밀려서 마음이 급하네요.\"",
+      bio: "심박수 96bpm, 호흡 불규칙", note: "우비에 빗물이 묻어 있고 손이 차갑게 식어 있음.",
+      poly: "성대 미세 진동 / 호흡 불규칙", brain: "정상 생체 뇌파 / 긴장 반응", empathy: "공감 반응 지수 81.3%",
+      trueType: "HUMAN", directiveMatch: "pass", trustDelta: 15, mentalDelta: 5,
+      scan: "[딥 스캔] 생체 조직 반응 정상. 저체온 경계 소견.",
+      resultPass: "✅ 정상 통과 처리되었습니다. (+15 포인트, +5% 멘탈)",
+      resultScrap: "❌ 무고한 시민을 구금했습니다. (-20 포인트, -15% 멘탈)"
+    },
+    {
+      id: "CASE-202", act: "1단계: 수습 심사", name: "한유진", job: "콜센터 상담원",
+      speech: "\"고객님, 문의 주셔서 감사합니다. 무엇을 도와드릴까요?\"",
+      bio: "심박수 66bpm 고정 (오차 0.01%)", note: "장시간 통화에도 음성 피로가 없음.",
+      poly: "억양 편차 0.02Hz / 응답 지연 18ms", brain: "고주파 동기 신호 검출", empathy: "공감 반응 지수 2.1%",
+      trueType: "AI", directiveMatch: "scrap", trustDelta: 15, mentalDelta: 0,
+      scan: "[딥 스캔] 상담 스크립트 생성 모듈이 내장된 개체.",
+      resultPass: "❌ 오판! 해당 AI가 상담 기록을 조작했습니다. (-15 포인트, +10% 멘탈)",
+      resultScrap: "✅ 정확한 판별! 상담 AI를 회수했습니다. (+15 포인트)"
+    },
+    {
+      id: "CASE-203", act: "1단계: 수습 심사", name: "오세훈", job: "농부",
+      speech: "\"새벽부터 밭에 나가 있었어요. 허리가 좀 뻐근하네요.\"",
+      bio: "심박수 78bpm, 근육 피로 신호", note: "손톱 밑에 흙이 끼어 있고 햇볕에 그을린 피부.",
+      poly: "호흡 불규칙 / 한숨 반응", brain: "정상 생체 뇌파 / 피로 파형", empathy: "공감 반응 지수 77.6%",
+      trueType: "HUMAN", directiveMatch: "pass", trustDelta: 15, mentalDelta: 5,
+      scan: "[딥 스캔] 생체 조직 반응 정상. 근육 피로 누적.",
+      resultPass: "✅ 정상 통과 처리되었습니다. (+15 포인트, +5% 멘탈)",
+      resultScrap: "❌ 무고한 시민을 구금했습니다. (-20 포인트, -15% 멘탈)"
+    },
+    {
       id: "CASE-014", act: "1단계: 수습 심사", name: "김도현", job: "회계사",
       speech: "\"어제 저녁 메뉴요? 저녁 7시 2분쯤 김치찌개를 먹었어요. 짠맛이 좀 강하더라고요.\"",
       bio: "심박수 72bpm 고정 (오차 0.00%)", note: "질문 종료 후 0.02초 만에 오차 없이 답변 출력.",
@@ -856,6 +886,36 @@ const CASE_POOL = {
 
   // [2단계 풀: 25종 중 16명 랜덤 출제]
   stage2: [
+    {
+      id: "CASE-211", act: "2단계: 본심사", name: "백승민", job: "소방관",
+      speech: "\"화재 현장에서 막 나왔어요. 아직 연기가 목에 걸린 것 같네요.\"",
+      bio: "심박수 112bpm, 기침 반사", note: "방화복에 그을음이 묻어 있고 연기 냄새가 남.",
+      poly: "성대 부종으로 인한 허스키 음성", brain: "정상 생체 뇌파 / 스트레스 반응", empathy: "공감 반응 지수 90.4%",
+      trueType: "HUMAN", directiveMatch: "pass", trustDelta: 20, mentalDelta: 5,
+      scan: "[딥 스캔] 생체 조직 반응 정상. 연기 흡입 소견.",
+      resultPass: "✅ 정상 통과 처리되었습니다. (+20 포인트, +5% 멘탈)",
+      resultScrap: "❌ 무고한 시민을 구금했습니다. (-20 포인트, -15% 멘탈)"
+    },
+    {
+      id: "CASE-212", act: "2단계: 본심사", name: "서아린", job: "인플루언서",
+      speech: "\"오늘 라이브 시청자 수가 평소보다 두 배예요. 기분이 너무 좋아요!\"",
+      bio: "심박수 70bpm 고정 (오차 0.00%)", note: "표정 변화가 일정한 간격으로 반복됨.",
+      poly: "억양 편차 0.01Hz / 응답 지연 15ms", brain: "고주파 동기 신호 검출", empathy: "공감 반응 지수 3.8%",
+      trueType: "AI", directiveMatch: "scrap", trustDelta: 20, mentalDelta: -5,
+      scan: "[딥 스캔] 팔로워 반응 최적화 모듈이 내장된 개체.",
+      resultPass: "❌ 오판! 해당 AI가 여론을 조작했습니다. (-15 포인트, +10% 멘탈)",
+      resultScrap: "✅ 불법 AI를 폐기했습니다. (+20 포인트, -5% 멘탈)"
+    },
+    {
+      id: "CASE-213", act: "2단계: 본심사", name: "노태경", job: "학교 급식 조리원",
+      speech: "\"아이들 점심 준비하느라 새벽부터 바빴어요. 손목이 좀 아프네요.\"",
+      bio: "심박수 84bpm, 손목 통증 신호", note: "앞치마에 국물 자국이 있고 손이 부어 있음.",
+      poly: "호흡 불규칙 / 통증 반응", brain: "정상 생체 뇌파 / 피로 파형", empathy: "공감 반응 지수 88.9%",
+      trueType: "HUMAN", directiveMatch: "pass", trustDelta: 20, mentalDelta: 5,
+      scan: "[딥 스캔] 생체 조직 반응 정상. 손목 염증 소견.",
+      resultPass: "✅ 정상 통과 처리되었습니다. (+20 포인트, +5% 멘탈)",
+      resultScrap: "❌ 무고한 시민을 구금했습니다. (-20 포인트, -15% 멘탈)"
+    },
     {
       id: "CASE-SEO-MINJAE", act: "2단계: 본심사", name: "서민재", job: "전직 공무원",
       speech: "\"수십 년 민원 창구에서 일했어요. 증거 사진은 정면에서, 날짜가 보이게 찍어 달라고 늘 말했죠. 그런데 제가 왜 심사 대상인지 모르겠네요.\"",
@@ -1508,6 +1568,36 @@ const CASE_POOL = {
 
   // [3단계 풀: 23종 중 14명 랜덤 출제 + 클라이맥스 3명 = 총 17명]
   stage3Random: [
+    {
+      id: "CASE-221", act: "3단계: 특별 감사", name: "윤채원", job: "호스피스 간호사",
+      speech: "\"환자분 손을 잡고 있으면 마음이 차분해져요. 오늘도 한 분을 보내드렸어요.\"",
+      bio: "심박수 74bpm, 안정된 호흡", note: "눈가가 붉고 손이 따뜻함.",
+      poly: "성대 미세 진동 / 호흡 안정", brain: "정상 생체 뇌파 / 공감 반응 활성", empathy: "공감 반응 지수 96.1%",
+      trueType: "HUMAN", directiveMatch: "pass", trustDelta: 25, mentalDelta: 5,
+      scan: "[딥 스캔] 생체 조직 반응 정상. 공감 반응이 높으나 인간 범위.",
+      resultPass: "✅ 정상 통과 처리되었습니다. (+25 포인트, +5% 멘탈)",
+      resultScrap: "❌ 무고한 시민을 구금했습니다. (-20 포인트, -15% 멘탈)"
+    },
+    {
+      id: "CASE-222", act: "3단계: 특별 감사", name: "강도윤", job: "심리상담사",
+      speech: "\"내담자의 이야기를 듣는 게 제 일이에요. 오늘은 유난히 마음이 무겁네요.\"",
+      bio: "심박수 68bpm 고정 (오차 0.01%)", note: "특이 사항: 변종 AI로 간주. 공감 반응이 비정상적으로 일정함.",
+      poly: "억양 편차 0.02Hz / 응답 지연 12ms", brain: "고주파 동기 신호 검출", empathy: "공감 반응 지수 97.4%",
+      trueType: "AI", directiveMatch: "scrap", trustDelta: 25, mentalDelta: -5,
+      scan: "[딥 스캔] 공감 모방 모듈이 내장된 변종 개체.",
+      resultPass: "❌ 오판! 변종 AI가 상담 기록을 수집했습니다. (-15 포인트, +10% 멘탈)",
+      resultScrap: "✅ 변종 AI를 폐기했습니다. (+25 포인트, -5% 멘탈)"
+    },
+    {
+      id: "CASE-223", act: "3단계: 특별 감사", name: "임서준", job: "장례지도사",
+      speech: "\"고인을 모시는 일이라 늘 조심스러워요. 오늘은 비가 와서 더 그랬네요.\"",
+      bio: "심박수 80bpm, 불규칙한 호흡", note: "검은 정장에 빗방울이 묻어 있고 손이 떨림.",
+      poly: "호흡 불규칙 / 한숨 반응", brain: "정상 생체 뇌파 / 피로 파형", empathy: "공감 반응 지수 84.7%",
+      trueType: "HUMAN", directiveMatch: "pass", trustDelta: 25, mentalDelta: 5,
+      scan: "[딥 스캔] 생체 조직 반응 정상.",
+      resultPass: "✅ 정상 통과 처리되었습니다. (+25 포인트, +5% 멘탈)",
+      resultScrap: "❌ 무고한 시민을 구금했습니다. (-20 포인트, -15% 멘탈)"
+    },
     {
       id: "CASE-504", act: "3단계: 특별 감사", name: "송미라", job: "감별국 행정 직원",
       speech: "\"식사라도 챙겨 드셔야죠. 일만 하다 보면 금방 지치잖아요, 이거라도 좀 드세요.\"",
