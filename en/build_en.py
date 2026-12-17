@@ -115,9 +115,6 @@ BOTTOM_AD_NEW = """  <!-- Bottom ad slot (before AdSense approval: placeholder) 
 
 <!-- Modal window -->"""
 
-LANG_LINK_ANCHOR = """">Cafe Owner Tycoon</a></div>"""
-LANG_LINK_NEW = """">Cafe Owner Tycoon</a> · <a href="./" hreflang="ko" style="color:var(--accent);">한국어</a></div>"""
-
 AD_ENGINE = r"""// ==========================================================
 // Ad slots (AdSense banner + rewarded adapters)
 //   - Game logic, cases and balance are untouched — this block only owns ad slots.
@@ -326,9 +323,6 @@ def main() -> int:
 
     # 4) bottom ad slot (inside .app, after the footer links)
     html = must_replace(html, BOTTOM_AD_ANCHOR, BOTTOM_AD_NEW, "app-end")
-
-    # 5) language switch back to the Korean build
-    html = must_replace(html, LANG_LINK_ANCHOR, LANG_LINK_NEW, "lang-link")
 
     # 6) Playgama adapter script tag (must exist before the inline game script runs)
     html = must_replace(html, PLAYGAMA_TAG_ANCHOR, PLAYGAMA_TAG_NEW, "playgama-tag")

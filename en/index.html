@@ -361,7 +361,6 @@
     <button class="nav-btn" onclick="openDex()">📁 Codex (<span id="dex-count">0</span>/<span id="dex-total">98</span>)</button>
     <button class="nav-btn" onclick="openEndings()">🏆 Endings (<span id="end-count">0</span>/12)</button>
   </div>
-  <div style="text-align:center; font-size:11px; color:var(--sub); padding:2px 0 4px;">More games: <a href="https://mkkplus1-star.github.io/pro-reporter-game/" target="_blank" rel="noopener" style="color:var(--accent);">Pro Reporter Tycoon</a> · <a href="https://mkkplus1-star.github.io/hazmat-expert-game/" target="_blank" rel="noopener" style="color:var(--accent);">Hazmat Expert Tycoon</a> · <a href="https://mkkplus1-star.github.io/chem-career-game/" target="_blank" rel="noopener" style="color:var(--accent);">Chemistry Career Life Simulator</a> · <a href="https://mkkplus1-star.github.io/cafe-owner-game/" target="_blank" rel="noopener" style="color:var(--accent);">Cafe Owner Tycoon</a> · <a href="./" hreflang="ko" style="color:var(--accent);">한국어</a></div>
   <!-- Bottom ad slot (before AdSense approval: placeholder) -->
   <div class="ad-slot" id="ad-bottom"></div>
 </div>
@@ -4493,7 +4492,7 @@ function openAchievements() {
 async function shareEnding(btn) {
   const titleEl = document.querySelector('#modal-body .ending-title');
   const endingTitle = titleEl ? titleEl.innerText.trim() : '';
-  const url = "https://mkkplus1-star.github.io/human-or-ai-game/";
+  const url = "https://mkkplus1-star.github.io/human-or-ai-game/en/";
   const text = `"Human or AI?" — ${endingTitle} achieved! (Endings collected ${unlockedEndings.length}/${ENDINGS_INFO.length})`;
   if (navigator.share) {
     try { await navigator.share({ title: "Human or AI?", text: text, url: url }); return; }
