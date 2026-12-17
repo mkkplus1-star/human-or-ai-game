@@ -30,6 +30,9 @@ HEAD_EXTRA = """<title>인간인가 AI인가</title>
     <meta property="og:url" content="https://mkkplus1-star.github.io/human-or-ai-game/">
     <meta name="theme-color" content="#0d1117">
     <link rel="canonical" href="https://mkkplus1-star.github.io/human-or-ai-game/">
+    <link rel="alternate" hreflang="ko" href="https://mkkplus1-star.github.io/human-or-ai-game/">
+    <link rel="alternate" hreflang="en" href="https://mkkplus1-star.github.io/human-or-ai-game/en/">
+    <link rel="alternate" hreflang="x-default" href="https://mkkplus1-star.github.io/human-or-ai-game/en/">
 
     <!-- GA4: 방문·조회수 추적 -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-NTSP6HP2P4"></script>
@@ -449,6 +452,14 @@ def main() -> int:
         "  if (minigameTimer) clearInterval(minigameTimer);\n  localStorage.removeItem(SAVE_KEY);",
         "  if (minigameTimer) clearInterval(minigameTimer);\n  try { localStorage.removeItem(SAVE_KEY); } catch (e) {}",
         "reset-storage",
+    )
+
+    # 9-1) 영문판(/en/) 전환 링크 — 한국판 하단 '다른 게임' 줄 끝
+    html = must_replace(
+        html,
+        '">카페 사장 키우기</a></div>',
+        '">카페 사장 키우기</a> · <a href="./en/" hreflang="en" style="color:var(--accent);">English</a></div>',
+        "en-link",
     )
 
     # 10) 꼬리: 서비스 워커
