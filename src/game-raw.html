@@ -203,6 +203,22 @@
     font-weight: bold;
   }
 </style>
+<style id="pc-layout">/* PC wide layout: mobile (<1024px) unchanged */
+@media (min-width:1024px){button{cursor:pointer}button:focus-visible,a:focus-visible{outline:2px solid #f59e0b;outline-offset:2px}
+body{padding:20px 24px 32px!important}
+.app{max-width:1240px!important;display:grid!important;grid-template-columns:360px minmax(0,1fr);gap:14px!important;align-items:start}
+.app>*{margin:0!important}
+#ad-top,.hud,.footer-nav,#ad-bottom{grid-column:1/-1}
+.directive,#ui-log,#ui-memo,.reward-card{grid-column:1}
+.card{grid-column:2;grid-row:4/span 4;padding:26px!important}
+.actions{grid-column:2}
+.data-box{display:grid;grid-template-columns:1fr 1fr;column-gap:28px}
+.btn{min-height:60px;font-size:16px!important}
+.modal-content{max-width:760px!important;padding:28px!important}
+.hud-row{gap:12px!important}
+.stat{padding:12px!important}
+}
+</style>
 </head>
 <body>
 
