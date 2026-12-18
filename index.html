@@ -4,9 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>인간인가 AI인가 — AI 감별 심사 시뮬레이션 | 무료 웹게임</title>
-    <meta name="description" content="2040년 AI 보안통제국의 신입 감별관이 되어 인간과 불법 AI를 판별하는 심사 시뮬레이션. 진술 로그·생체 신호·딥 스캔을 대조해 통과와 폐기를 결정하고, 승진과 함께 12가지 엔딩을 수집하는 무료 웹게임.">
+    <meta name="keywords" content="AI, 인공지능, 판별, 추리게임, 시뮬레이션, 스토리게임, 엔딩수집, 선택지, SF, 심사">
+<meta name="description" content="2040년 AI 보안통제국의 신입 감별관이 되어 인간과 불법 AI를 판별하는 심사 시뮬레이션. 진술 로그·생체 신호·딥 스캔을 대조해 통과와 폐기를 결정하고, 케이스 197건 중 회차당 60건을 심사하고 엔딩 12종을 수집하는 무료 웹게임.">
     <meta property="og:title" content="인간인가 AI인가">
-    <meta property="og:description" content="인간과 구별되지 않는 AI를 판별하는 심사 시뮬레이션 — 진술·생체 신호·딥 스캔으로 판정하고 60건의 심사를 통과하세요.">
+    <meta property="og:description" content="인간과 구별되지 않는 AI를 판별하는 심사 시뮬레이션 — 진술·생체 신호·딥 스캔으로 판정하세요. 케이스 197건, 회차당 60건 심사, 엔딩 12종.">
     <meta property="og:type" content="website">
 <meta property="og:site_name" content="케미테크 웹툴">
 <meta property="og:image" content="https://mkkplus1-star.github.io/human-or-ai-game/og-image.png">
@@ -15,6 +16,9 @@
 <meta property="og:image:alt" content="인간인가 AI인가 — 무료 웹게임">
 <meta property="og:locale" content="ko_KR">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="인간인가 AI인가">
+<meta name="twitter:description" content="인간과 구별되지 않는 AI를 판별하는 심사 시뮬레이션 — 진술·생체 신호·딥 스캔으로 판정하세요. 케이스 197건, 회차당 60건 심사, 엔딩 12종.">
+<meta name="twitter:image" content="https://mkkplus1-star.github.io/human-or-ai-game/og-image.png">
 <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoGame", "name": "인간인가 AI인가", "url": "https://mkkplus1-star.github.io/human-or-ai-game/", "description": "2040년 AI 보안통제국의 신입 감별관이 되어 인간과 불법 AI를 판별하는 심사 시뮬레이션. 진술 로그·생체 신호·딥 스캔을 대조해 통과와 폐기를 결정하고 12가지 엔딩을 수집한다.", "image": "https://mkkplus1-star.github.io/human-or-ai-game/og-image.png", "inLanguage": "ko-KR", "genre": ["시뮬레이션", "추리"], "applicationCategory": "Game", "operatingSystem": "Web", "playMode": "SinglePlayer", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "publisher": {"@type": "Organization", "name": "케미테크 웹툴", "url": "https://mkkplus1-star.github.io/"}}</script>
     <meta property="og:url" content="https://mkkplus1-star.github.io/human-or-ai-game/">
@@ -306,6 +310,7 @@ body{padding:20px 24px 32px!important}
 .stat{padding:12px!important}
 }
 </style>
+<style>/* cross-promo visibility (2026-12-18) */.cross-promo{font-size:13px!important;line-height:2.1!important;padding:12px 8px!important}.cross-promo a{display:inline-block;padding:3px 11px;margin:2px 1px;border:1px solid rgba(148,163,184,.55);border-radius:999px;text-decoration:none!important}</style>
 </head>
 <body>
 
@@ -407,7 +412,7 @@ body{padding:20px 24px 32px!important}
     <button class="nav-btn" onclick="openDex()">📁 도감(<span id="dex-count">0</span>/<span id="dex-total">98</span>)</button>
     <button class="nav-btn" onclick="openEndings()">🏆 엔딩(<span id="end-count">0</span>/12)</button>
   </div>
-  <div style="text-align:center; font-size:11px; color:var(--sub); padding:2px 0 4px;">다른 게임: <a href="https://mkkplus1-star.github.io/pro-reporter-game/" target="_blank" rel="noopener" style="color:var(--accent);">프로신고러 키우기</a> · <a href="https://mkkplus1-star.github.io/hazmat-expert-game/" target="_blank" rel="noopener" style="color:var(--accent);">위험물 전문가 키우기</a> · <a href="https://mkkplus1-star.github.io/chem-career-game/" target="_blank" rel="noopener" style="color:var(--accent);">화학 전공 인생 시뮬레이션</a> · <a href="https://mkkplus1-star.github.io/cafe-owner-game/" target="_blank" rel="noopener" style="color:var(--accent);">카페 사장 키우기</a> · <a href="https://mkkplus1-star.github.io/family-legacy-game/" target="_blank" rel="noopener" style="color:var(--accent);">충신이냐 역적이냐: 700년 가문 키우기</a> · <a href="https://mkkplus1-star.github.io/#games" target="_blank" rel="noopener" style="color:var(--accent);">웹게임 모음</a> · <a href="./en/" hreflang="en" style="color:var(--accent);">English</a></div>
+  <div class="cross-promo" style="text-align:center; color:var(--sub);">🎮 다른 게임도 해보기<br> <a href="https://mkkplus1-star.github.io/pro-reporter-game/" target="_blank" rel="noopener" style="color:var(--accent);">프로신고러 키우기</a> · <a href="https://mkkplus1-star.github.io/hazmat-expert-game/" target="_blank" rel="noopener" style="color:var(--accent);">위험물 전문가 키우기</a> · <a href="https://mkkplus1-star.github.io/chem-career-game/" target="_blank" rel="noopener" style="color:var(--accent);">화학 전공 인생 시뮬레이션</a> · <a href="https://mkkplus1-star.github.io/cafe-owner-game/" target="_blank" rel="noopener" style="color:var(--accent);">카페 사장 키우기</a> · <a href="https://mkkplus1-star.github.io/family-legacy-game/" target="_blank" rel="noopener" style="color:var(--accent);">충신이냐 역적이냐: 700년 가문 키우기</a> · <a href="https://mkkplus1-star.github.io/#games" target="_blank" rel="noopener" style="color:var(--accent);">웹게임 모음</a> · <a href="./en/" hreflang="en" style="color:var(--accent);">English</a></div>
   <!-- 하단 광고 자리 (애드센스 승인 전: 플레이스홀더) -->
   <div class="ad-slot" id="ad-bottom"></div>
 </div>
