@@ -246,11 +246,11 @@ body{padding:20px 24px 32px!important}
 
   <!-- 본부 지침 -->
   <div class="directive" id="ui-directive">
-    <strong>[본부 지침]</strong> 불법 AI를 색출하고 공적을 쌓아 <strong>AI 보안통제국 최고 관리자(국장)</strong> 자리에 오르십시오. 심사 대상자는 실제 연행된 존재이며, 판정은 그 자리에서 즉시 집행됩니다.
+    <strong>[본부 지침]</strong> 불법 AI를 색출해 <strong>국장</strong>에 오르십시오. 판정은 즉시 집행됩니다.
   </div>
 
   <!-- 판정 결과 피드백 (카드 바로 위 배치) -->
-  <div class="result-banner" id="ui-log">심사 대기 중... 서류를 검토해 최고 관리자를 향해 승진하십시오.</div>
+  <div class="result-banner" id="ui-log">심사 대기 중... 서류를 검토해 승진하십시오.</div>
 
   <!-- 사내 공지 배너 -->
   <div class="memo-box" id="ui-memo"></div>
@@ -275,19 +275,19 @@ body{padding:20px 24px 32px!important}
     <div class="gear-panel">
       <div class="gear-row">
         <span>🎙️ 성문 거짓말 탐지기:</span>
-        <span id="sensor-poly" class="gear-locked">[미보유 - 상점에서 구매]</span>
+        <span id="sensor-poly" class="gear-locked">미보유</span>
       </div>
       <div class="gear-row">
         <span>🧠 신경 뇌파 스캐너:</span>
-        <span id="sensor-brain" class="gear-locked">[미보유 - 상점에서 구매]</span>
+        <span id="sensor-brain" class="gear-locked">미보유</span>
       </div>
       <div class="gear-row">
         <span>💓 공감 코어 분석기:</span>
-        <span id="sensor-empathy" class="gear-locked">[미보유 - 상점에서 구매]</span>
+        <span id="sensor-empathy" class="gear-locked">미보유</span>
       </div>
     </div>
 
-    <button class="btn-scan" id="btn-scan" onclick="useDeepScan()">🔍 [딥 스캔] 정밀 메모리 데이터 열람 (광고 시청 후 열람)</button>
+    <button class="btn-scan" id="btn-scan" onclick="useDeepScan()">🔍 딥 스캔 · 광고 시청</button>
     <div class="scan-box" id="scan-result"></div>
     <button class="btn-scan" id="btn-verdict" style="color:var(--purple); border-color:var(--purple); display:none;" onclick="buyVerdict()"></button>
     <div class="scan-box" id="verdict-result" style="background:rgba(188,140,255,0.12); border-color:var(--purple); color:#d2a8ff;"></div>
@@ -2528,9 +2528,9 @@ function createDefaultState() {
     warned15: false,
     shownRelIds: [],
     seenScenes: [],
-    lastLog: "심사 대기 중... 서류를 검토해 최고 관리자를 향해 승진하십시오.",
+    lastLog: "심사 대기 중... 서류를 검토해 승진하십시오.",
     lastLogType: "neutral",
-    directiveText: "<strong>[본부 지침]</strong> 불법 AI를 색출하고 공적을 쌓아 <strong>AI 보안통제국 최고 관리자(국장)</strong> 자리에 오르십시오. 심사 대상자는 실제 연행된 존재이며, 판정은 그 자리에서 즉시 집행됩니다.",
+    directiveText: "<strong>[본부 지침]</strong> 불법 AI를 색출해 <strong>국장</strong>에 오르십시오. 판정은 즉시 집행됩니다.",
     directiveCorrupt: false
   };
 }
@@ -2882,12 +2882,9 @@ function showOpeningPrologue() {
 
 사원증 뒷면, 일련번호의 마지막 세 자리가 인쇄 불량인지 흐릿하게 번져 있습니다.${loopLine(' 눈을 가늘게 뜨니 \'999\'처럼 보이기도 합니다.', ' 이번에는 또렷하게 읽힙니다. \'999\'. 손톱으로 긁어봐도 지워지지 않습니다.')}
 
-초반 수습 단계에서는 <strong>진술 로그</strong>만 열람 가능합니다.
-<strong>생체 반응 상세</strong>는 처음부터 표시되고, <strong>현장 특이 사항</strong>은 <strong>보안인가 Lv.3(수석 심판관)</strong> (수습·정식 감별관은 Lv.1, 선임 감별관은 Lv.2, 최고 관리자 내정자는 Lv.4)에 도달해야 열람되며, 그전까지는 장비(<strong>현장 광학 스캐너 240 C</strong>)를 구매해야 볼 수 있습니다.
+초반 수습 단계에서는 <strong>진술 로그</strong>와 <strong>생체 반응</strong>이 바로 보이고, <strong>현장 특이 사항</strong>은 <strong>보안인가 Lv.3</strong>부터(그전에는 <strong>현장 광학 스캐너 240 C</strong>) 열람됩니다.
 
-진술과 단서를 면밀히 대조하여 인간은 통과시키고, 불법 AI는 폐기 판정을 내리십시오.
-
-공적을 쌓아 승진하면 더 높은 보안 등급의 심사를 맡게 되며, 최종 목표는 <strong>AI 보안통제국 최고 관리자(국장)</strong> 자리에 오르는 것입니다.</div>
+진술과 단서를 대조해 인간은 통과, 불법 AI는 폐기하십시오. 최종 목표는 <strong>국장</strong>입니다.</div>
     <button class="btn btn-pass" onclick="closeModal()">임무 수락 및 첫 번째 심사 시작</button>
   `;
   modal.style.display = 'flex';
@@ -3416,13 +3413,13 @@ function updateSensors(c) {
     : `공감 반응 지수 약 ${empScore.toFixed(1)}% (±${empErr} 오차${up.empathy ? ' · Lv.2' : ''})`;
 
   if (state.gear.poly) { polyEl.innerText = polyText; polyEl.className = 'gear-unlocked'; }
-  else { polyEl.innerText = "[미보유 - 상점에서 구매]"; polyEl.className = 'gear-locked'; }
+  else { polyEl.innerText = "미보유"; polyEl.className = 'gear-locked'; }
 
   if (state.gear.brain) { brainEl.innerText = brainText; brainEl.className = 'gear-unlocked'; }
-  else { brainEl.innerText = "[미보유 - 상점에서 구매]"; brainEl.className = 'gear-locked'; }
+  else { brainEl.innerText = "미보유"; brainEl.className = 'gear-locked'; }
 
   if (state.gear.empathy) { empEl.innerText = empText; empEl.className = 'gear-unlocked'; }
-  else { empEl.innerText = "[미보유 - 상점에서 구매]"; empEl.className = 'gear-locked'; }
+  else { empEl.innerText = "미보유"; empEl.className = 'gear-locked'; }
 
   [polyEl, brainEl, empEl].forEach(el => {
     const row = el.parentElement;
@@ -3581,11 +3578,11 @@ function renderVerdict(c) {
   box.style.display = 'none';
   btn.style.display = 'block';
   if (verdictPrice() === null) {
-    btn.innerText = '🧾 [정밀 판정 의뢰] 이번 회차 의뢰 한도 소진 (5/5)';
+    btn.innerText = '🧾 정밀 판정 의뢰 소진 (5/5)';
     btn.disabled = true;
     btn.style.opacity = '0.55';
   } else {
-    btn.innerText = `🧾 [정밀 판정 의뢰] 본부 전담팀 확정 판정 구매 (${verdictPrice()} C · 남은 의뢰 ${VERDICT_PRICES.length - state.verdictUses}회)`;
+    btn.innerText = `🧾 정밀 판정 의뢰 (${verdictPrice()} C · ${VERDICT_PRICES.length - state.verdictUses}회)`;
     btn.disabled = state.money < verdictPrice();
     btn.style.opacity = btn.disabled ? '0.55' : '1';
   }
@@ -3928,55 +3925,55 @@ function openShop() {
   const body = document.getElementById('modal-body');
   body.innerHTML = `
     <div class="ending-title">🛠️ 감별 장비 업그레이드 상점</div>
-    <p style="font-size:12px; color:var(--sub);">장비를 구매하면 모든 용의자 카드에 분석 보조 지표가 자동 표시됩니다. 지표는 확정이 아닌 참고용입니다. (보유: ${state.money} C)</p>
+    <p style="font-size:12px; color:var(--sub);">모든 장비는 심사 카드에 보조 지표를 표시합니다 — 확정 판정이 아닙니다. (보유: ${state.money} C)</p>
     <div class="shop-item">
-      <div><strong>🎙️ 성문 거짓말 탐지기</strong><br><span style="color:var(--sub)">기계음 파형 의심도를 보조 지표로 표시 (확정 판정 아님)</span></div>
+      <div><strong>🎙️ 성문 거짓말 탐지기</strong><br><span style="color:var(--sub)">기계음 파형 의심도 표시</span></div>
       <button class="buy-btn" ${state.gear.poly || state.money < 120 ? 'disabled' : ''} onclick="buyGear('poly', 120)">${state.gear.poly ? '보유중' : '120 C'}</button>
     </div>
     <div class="shop-item">
-      <div><strong>🧠 신경 뇌파 스캐너</strong><br><span style="color:var(--sub)">연산 패턴 일치율을 보조 지표로 표시 (확정 판정 아님)</span></div>
+      <div><strong>🧠 신경 뇌파 스캐너</strong><br><span style="color:var(--sub)">연산 패턴 일치율 표시</span></div>
       <button class="buy-btn" ${state.gear.brain || state.money < 160 ? 'disabled' : ''} onclick="buyGear('brain', 160)">${state.gear.brain ? '보유중' : '160 C'}</button>
     </div>
     <div class="shop-item">
-      <div><strong>💓 공감 코어 분석기</strong><br><span style="color:var(--sub)">공감 반응 지수를 오차 범위와 함께 표시</span></div>
+      <div><strong>💓 공감 코어 분석기</strong><br><span style="color:var(--sub)">공감 반응 지수 · 오차 범위 표시</span></div>
       <button class="buy-btn" ${state.gear.empathy || state.money < 200 ? 'disabled' : ''} onclick="buyGear('empathy', 200)">${state.gear.empathy ? '보유중' : '200 C'}</button>
     </div>
     <div class="shop-item" style="border-color: rgba(210, 153, 34, 0.5);">
-      <div><strong>🔭 현장 광학 스캐너</strong><br><span style="color:var(--sub)">Lv.3 승진 전이라도 모든 대상자의 <strong>특이 사항</strong> 열람</span></div>
+      <div><strong>🔭 현장 광학 스캐너</strong><br><span style="color:var(--sub)">Lv.3 전에도 <strong>특이 사항</strong> 열람</span></div>
       <button class="buy-btn" style="background:var(--warn);" ${state.gear.noteScanner || state.money < 240 ? 'disabled' : ''} onclick="buyGear('noteScanner', 240)">${state.gear.noteScanner ? '보유중' : '240 C'}</button>
     </div>
     <div style="font-size:13px; font-weight:bold; color:var(--purple); margin-top:6px;">⬆️ 센서 업그레이드 (보유 장비 전용)</div>
     <div class="shop-item">
-      <div><strong>🎙️ 성문 탐지기 Lv.2</strong><br><span style="color:var(--sub)">기계음 의심도 판별 구간을 더 또렷하게 분리</span></div>
+      <div><strong>🎙️ 성문 탐지기 Lv.2</strong><br><span style="color:var(--sub)">의심도 판별 구간 확대</span></div>
       <button class="buy-btn" ${!state.gear.poly || state.gearUp.poly || state.money < 250 ? 'disabled' : ''} onclick="buyUpgrade('poly', 250)">${state.gearUp.poly ? '완료' : (state.gear.poly ? '250 C' : '장비 필요')}</button>
     </div>
     <div class="shop-item">
-      <div><strong>🧠 뇌파 스캐너 Lv.2</strong><br><span style="color:var(--sub)">연산 패턴 일치율 판별 구간을 더 또렷하게 분리</span></div>
+      <div><strong>🧠 뇌파 스캐너 Lv.2</strong><br><span style="color:var(--sub)">일치율 판별 구간 확대</span></div>
       <button class="buy-btn" ${!state.gear.brain || state.gearUp.brain || state.money < 250 ? 'disabled' : ''} onclick="buyUpgrade('brain', 250)">${state.gearUp.brain ? '완료' : (state.gear.brain ? '250 C' : '장비 필요')}</button>
     </div>
     <div class="shop-item">
-      <div><strong>💓 공감 분석기 Lv.2</strong><br><span style="color:var(--sub)">공감 지수 오차 ±15 → ±5로 축소</span></div>
+      <div><strong>💓 공감 분석기 Lv.2</strong><br><span style="color:var(--sub)">오차 ±15 → ±5로 축소</span></div>
       <button class="buy-btn" ${!state.gear.empathy || state.gearUp.empathy || state.money < 250 ? 'disabled' : ''} onclick="buyUpgrade('empathy', 250)">${state.gearUp.empathy ? '완료' : (state.gear.empathy ? '250 C' : '장비 필요')}</button>
     </div>
     <div style="font-size:13px; font-weight:bold; color:var(--accent); margin-top:6px;">🏢 사무실 환경 개선 (구매 즉시 멘탈 회복)</div>
     <div class="shop-item">
-      <div><strong>🪴 관엽식물과 공기청정기</strong><br><span style="color:var(--sub)">취조실 공기가 한결 부드러워집니다 (멘탈 +10%)</span></div>
+      <div><strong>🪴 관엽식물과 공기청정기</strong><br><span style="color:var(--sub)">쾌적한 취조실 (멘탈 +10%)</span></div>
       <button class="buy-btn" ${state.office.plant || state.money < 200 ? 'disabled' : ''} onclick="buyOffice('plant', 200, 10)">${state.office.plant ? '보유중' : '200 C'}</button>
     </div>
     <div class="shop-item">
-      <div><strong>🪑 최고급 인체공학 의자</strong><br><span style="color:var(--sub)">장시간 심사의 피로가 줄어듭니다 (멘탈 +10%)</span></div>
+      <div><strong>🪑 최고급 인체공학 의자</strong><br><span style="color:var(--sub)">심사 피로 감소 (멘탈 +10%)</span></div>
       <button class="buy-btn" ${state.office.chair || state.money < 350 ? 'disabled' : ''} onclick="buyOffice('chair', 350, 10)">${state.office.chair ? '보유중' : '350 C'}</button>
     </div>
     <div class="shop-item">
-      <div><strong>🌇 전망 창문 복원 공사</strong><br><span style="color:var(--sub)">보안 셔터 너머로 진짜 하늘이 보입니다 (멘탈 +15%)</span></div>
+      <div><strong>🌇 전망 창문 복원 공사</strong><br><span style="color:var(--sub)">보안 셔터 너머 진짜 하늘 (멘탈 +15%)</span></div>
       <button class="buy-btn" ${state.office.window || state.money < 500 ? 'disabled' : ''} onclick="buyOffice('window', 500, 15)">${state.office.window ? '보유중' : '500 C'}</button>
     </div>
     <div style="font-size:13px; font-weight:bold; color:var(--success); margin-top:6px;">🤝 구출 네트워크 지원</div>
     <div class="shop-item">
-      <div><strong>💚 익명 지원금 송금</strong><br><span style="color:var(--sub)">풀려난 개체들의 은신처 운영을 돕습니다 (멘탈 +8% · 누적 ${state.donations || 0}회)</span></div>
+      <div><strong>💚 익명 지원금 송금</strong><br><span style="color:var(--sub)">은신처 운영 지원 (멘탈 +8% · 누적 ${state.donations || 0}회)</span></div>
       <button class="buy-btn" ${state.money < 100 ? 'disabled' : ''} onclick="donateSupport()">100 C</button>
     </div>
-    <p style="font-size:12px; color:var(--sub);">🧾 정밀 판정 의뢰(확정 판정 구매)는 보안인가 Lv.1부터 심사 카드에서 이용할 수 있습니다. 회차당 최대 5회, 사용할수록 가격이 오릅니다.</p>
+    <p style="font-size:12px; color:var(--sub);">🧾 정밀 판정 의뢰는 심사 카드에서 (회차당 5회 · 사용할수록 가격↑)</p>
     <button class="nav-btn" onclick="closeModal()">닫기</button>
   `;
   modal.style.display = 'flex';
@@ -4056,7 +4053,7 @@ function openDex() {
 
   body.innerHTML = `
     <div class="ending-title">📁 누적 판별 도감 (${globalDex.length} / ${TOTAL_DEX})</div>
-    <p style="font-size:12px; color:var(--sub);">※ 다회차 플레이를 통해 만나는 모든 대상자가 누적 기록됩니다.</p>
+    <p style="font-size:12px; color:var(--sub);">※ 모든 대상자가 다회차에 걸쳐 누적됩니다.</p>
     ${listHtml}
     <button class="nav-btn" onclick="closeModal()">닫기</button>
   `;
@@ -4069,16 +4066,22 @@ function openEndings() {
   const listHtml = ENDINGS_INFO.map((e, idx) => {
     const isDone = unlockedEndings.includes(e.id);
     const tagHtml = e.tag ? ` <span class="ending-tag">${e.tag}</span>` : '';
+    if (!isDone) {
+      // 미해금 엔딩: 번호만 한 줄로 간결하게 (조건은 해금 후 공개)
+      return `
+      <div class="ending-item" style="display:flex; justify-content:flex-start; align-items:center;">
+        <strong style="color:var(--sub);">🔒 엔딩 ${idx + 1}</strong>
+      </div>
+    `;
+    }
     return `
-      <div class="ending-item ${isDone ? 'unlocked' : ''}" style="display:block;">
+      <div class="ending-item unlocked" style="display:block;">
         <div style="display:flex; justify-content:space-between; margin-bottom:4px;">
-          <strong>${isDone ? e.title : `🔒 엔딩 ${idx + 1}: ???`}${isDone ? tagHtml : ''}</strong>
-          <span style="color:${isDone ? 'var(--success)' : 'var(--sub)'}; font-weight:bold;">
-            ${isDone ? '달성 완료' : '미달성'}
-          </span>
+          <strong>${e.title}${tagHtml}</strong>
+          <span style="color:var(--success); font-weight:bold;">달성 완료</span>
         </div>
         <div style="color:var(--sub); font-size:12px;">
-          ${isDone ? `달성 조건: ${e.hint}` : '조건: [비공개 - 플레이를 통해 해금]'}
+          달성 조건: ${e.hint}
         </div>
       </div>
     `;
@@ -4086,7 +4089,7 @@ function openEndings() {
 
   body.innerHTML = `
     <div class="ending-title">🏆 엔딩 달성 현황 (${unlockedEndings.length} / ${ENDINGS_INFO.length})</div>
-    <p style="font-size:12px; color:var(--sub);">달성한 엔딩은 회차를 초기화해도 브라우저에 영구 저장됩니다.${loopCount > 0 ? `<br>🔁 재부팅 루프 기록: ${loopCount}회 — 인물들의 대사가 조금씩 달라지고 있습니다.` : ''}</p>
+    <p style="font-size:12px; color:var(--sub);">달성한 엔딩은 회차를 초기화해도 브라우저에 영구 저장됩니다. 잠긴 엔딩은 해금 후 조건이 공개됩니다.${loopCount > 0 ? `<br>🔁 재부팅 루프 기록: ${loopCount}회 — 인물들의 대사가 조금씩 달라지고 있습니다.` : ''}</p>
     ${listHtml}
     <button class="nav-btn" onclick="openAchievements()">🎖️ 도전 과제</button>
     <div style="display:flex; gap:8px;">
