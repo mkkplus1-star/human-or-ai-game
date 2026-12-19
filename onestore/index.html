@@ -303,6 +303,16 @@ body{padding:20px 24px 32px!important}
 }
 </style>
 <style>/* cross-promo visibility (2026-12-18) */.cross-promo{font-size:13px!important;line-height:2.1!important;padding:12px 8px!important}.cross-promo a{display:inline-block;padding:3px 11px;margin:2px 1px;border:1px solid rgba(148,163,184,.55);border-radius:999px;text-decoration:none!important}</style>
+<style id="cross-promo-fold-2026-12-20">/* 하단 '다른 게임' 링크 접기(2026-12-20): 기본 1줄 칩(약 38px)로 두고 누르면 펼침 */
+details.cross-promo-fold{display:block;text-align:center;font-size:12px!important;line-height:1.35!important;padding:6px 0 0!important;margin:0 auto!important;color:#94a3b8}
+details.cross-promo-fold>summary{cursor:pointer;list-style:none;display:inline-flex;align-items:center;justify-content:center;gap:4px;min-height:32px;padding:4px 14px;border:1px solid rgba(148,163,184,.45);border-radius:999px;background:rgba(15,23,42,.55);color:#94a3b8;font-size:12px;font-weight:700;line-height:1.2;user-select:none}
+details.cross-promo-fold>summary::-webkit-details-marker{display:none}
+details.cross-promo-fold>summary::marker{content:""}
+details.cross-promo-fold[open]>summary{color:#cbd5e1;border-color:rgba(148,163,184,.65)}
+details.cross-promo-fold .cross-promo-row{display:flex;flex-wrap:wrap;justify-content:center;gap:5px;margin-top:7px;padding:0 2px}
+details.cross-promo-fold .cross-promo-row a{display:inline-block;padding:2px 9px!important;margin:0!important;font-size:11px!important;line-height:1.5!important;border:1px solid rgba(148,163,184,.45)!important;border-radius:999px;text-decoration:none!important;white-space:nowrap;color:#cbd5e1}
+details.cross-promo-fold+.site-foot{margin-top:6px!important;font-size:10.5px!important;line-height:1.5!important}
+</style>
 </head>
 <body>
 
@@ -405,7 +415,11 @@ body{padding:20px 24px 32px!important}
     <button class="nav-btn" onclick="openDex()">📁 도감(<span id="dex-count">0</span>/<span id="dex-total">98</span>)</button>
     <button class="nav-btn" onclick="openEndings()">🏆 엔딩(<span id="end-count">0</span>/12)</button>
   </div>
-  <div class="cross-promo" style="text-align:center; color:var(--sub);">🎮 다른 게임도 해보기<br> <a href="https://mkkplus1-star.github.io/pro-reporter-game/" target="_blank" rel="noopener" style="color:var(--accent);">프로신고러 키우기</a> · <a href="https://mkkplus1-star.github.io/hazmat-expert-game/" target="_blank" rel="noopener" style="color:var(--accent);">위험물 전문가 키우기</a> · <a href="https://mkkplus1-star.github.io/chem-career-game/" target="_blank" rel="noopener" style="color:var(--accent);">화학 전공 인생 시뮬레이션</a> · <a href="https://mkkplus1-star.github.io/cafe-owner-game/" target="_blank" rel="noopener" style="color:var(--accent);">카페 사장 키우기</a> · <a href="https://mkkplus1-star.github.io/family-legacy-game/" target="_blank" rel="noopener" style="color:var(--accent);">충신이냐 역적이냐: 2000년 가문 키우기</a> · <a href="https://mkkplus1-star.github.io/#games" target="_blank" rel="noopener" style="color:var(--accent);">웹게임 모음</a> · <a href="./en/" hreflang="en" style="color:var(--accent);">English</a></div>
+  <details class="cross-promo cross-promo-fold" style="color:var(--sub);">
+    <summary>🎮 다른 게임 보기 (5종)</summary>
+    <div class="cross-promo-row"><a href="https://mkkplus1-star.github.io/pro-reporter-game/" target="_blank" rel="noopener">프로신고러 키우기</a><a href="https://mkkplus1-star.github.io/hazmat-expert-game/" target="_blank" rel="noopener">위험물 전문가 키우기</a><a href="https://mkkplus1-star.github.io/chem-career-game/" target="_blank" rel="noopener">화학 전공 인생 시뮬레이션</a><a href="https://mkkplus1-star.github.io/cafe-owner-game/" target="_blank" rel="noopener">카페 사장 키우기</a><a href="https://mkkplus1-star.github.io/family-legacy-game/" target="_blank" rel="noopener">충신이냐 역적이냐: 2000년 가문 키우기</a></div>
+  </details>
+  <div class="site-foot" style="text-align:center;font-size:10.5px;line-height:1.6;color:var(--sub);padding:0 0 2px;"><a href="https://mkkplus1-star.github.io/#games" target="_blank" rel="noopener" style="color:var(--sub);text-decoration:underline;text-underline-offset:2px;">웹게임 모음</a> · <a href="./en/" hreflang="en" style="color:var(--sub);text-decoration:underline;text-underline-offset:2px;">English</a></div>
   <!-- 하단 광고 자리 (애드센스 승인 전: 플레이스홀더) -->
   <div class="ad-slot" id="ad-bottom"></div>
 </div>

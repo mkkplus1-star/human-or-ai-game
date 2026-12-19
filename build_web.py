@@ -454,11 +454,11 @@ def main() -> int:
         "reset-storage",
     )
 
-    # 9-1) 영문판(/en/) 전환 링크 — 한국판 하단 '다른 게임' 줄 끝
+    # 9-1) 영문판(/en/) 전환 링크 — 한국판 하단 '웹게임 모음' 줄 끝 (2026-12-20 접힘 블록으로 이동)
     html = must_replace(
         html,
-        '">카페 사장 키우기</a></div>',
-        '">카페 사장 키우기</a> · <a href="./en/" hreflang="en" style="color:var(--accent);">English</a></div>',
+        '">웹게임 모음</a></div>',
+        '">웹게임 모음</a> · <a href="./en/" hreflang="en" style="color:var(--sub);text-decoration:underline;text-underline-offset:2px;">English</a></div>',
         "en-link",
     )
 
